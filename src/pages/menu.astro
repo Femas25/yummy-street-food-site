@@ -14,14 +14,12 @@ import bowlChili from '../assets/menu/bowl-chili-vegetal.jpg';
 import bowlAutomne from '../assets/menu/bowl-automne.jpg';
 import croquettesBol from '../assets/menu/croquettes-artisanales-bol-kraft.jpg';
 import soupesPots from '../assets/menu/soupes-pots-kraft-comptoir.jpg';
-import chaletNoel from '../assets/menu/chalet-marche-noel-nuit.jpg';
 
-const creations: { src: ImageMetadata; alt: string; wide?: boolean }[] = [
+const creations: { src: ImageMetadata; alt: string }[] = [
   { src: burgerBetterave, alt: 'Burger à la betterave, salade et sauce' },
   { src: croquettesBol, alt: 'Bol kraft de croquettes artisanales végétales panées, décorées de persil, avec une sauce blanche' },
   { src: soupesPots, alt: 'Trois soupes maison en pots kraft sur le comptoir du chalet : potiron-potimarron, oignon gratinée avec croûton, pois' },
   { src: sandwichLegumes, alt: 'Sandwich garni de légumes grillés, cornichons et oignons rouges, devant le truck Yummy Street Food' },
-  { src: chaletNoel, alt: 'Le chalet Yummy Street Food au marché de Noël, de nuit : guirlandes lumineuses, ardoise du jour et bannière Yummy', wide: true },
   { src: bowlAutomne, alt: 'Bowl de saison garni de légumes, radis et sauce crémeuse' },
   { src: bowlChili, alt: 'Chili sin carne : haricots rouges, maïs, riz, sauce crémeuse, coriandre, oignons nouveaux et nachos' },
   { src: bowlsVegetauxFleurs, alt: 'Deux bowls végétaux avec couscous, lentilles, radis, tomates et fleurs comestibles' },
@@ -159,9 +157,9 @@ const aBoire: Plat[] = [
     <div class="container-y">
       <h2 id="images-titre" class="font-heading text-3xl font-semibold md:text-4xl">En images</h2>
       <p class="mt-2 font-body text-base text-muted">Touchez une photo pour l'agrandir.</p>
-      <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+      <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
         {creations.map((c) => (
-          <li class={c.wide ? 'col-span-2' : ''}>
+          <li>
             <button
               type="button"
               class="creation-thumb group block w-full overflow-hidden rounded-2xl"
@@ -171,10 +169,9 @@ const aBoire: Plat[] = [
               <Image
                 src={c.src}
                 alt={c.alt}
-                class={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${c.wide ? 'aspect-[2/1]' : 'aspect-square'}`}
-                style={c.wide ? 'object-position:50% 55%' : undefined}
+                class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 widths={[300, 450, 600, 1200]}
-                sizes="(min-width: 768px) 25vw, 50vw"
+                sizes="(min-width: 768px) 20vw, 50vw"
                 quality={65}
               />
             </button>
