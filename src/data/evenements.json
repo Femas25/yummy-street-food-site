@@ -199,6 +199,38 @@
       "adresse": "Place Léopold, 6700 Arlon, Belgique",
       "couleur": "noel",
       "horaires": "13h - 0h"
+    },
+    {
+      "date": "2026-12-10",
+      "titre": "Marché d'Arlon",
+      "lieu": "Marché d'Arlon — Place Léopold",
+      "adresse": "Place Léopold, 6700 Arlon, Belgique",
+      "horaires": "8h - 13h",
+      "couleur": "primary"
+    },
+    {
+      "date": "2026-12-11",
+      "titre": "Marché de Virton",
+      "lieu": "Marché de Virton — Avenue Bouvier",
+      "adresse": "Avenue Bouvier, 6760 Virton, Belgique",
+      "horaires": "8h - 13h",
+      "couleur": "leaf"
+    },
+    {
+      "date": "2026-12-17",
+      "titre": "Marché d'Arlon",
+      "lieu": "Marché d'Arlon — Place Léopold",
+      "adresse": "Place Léopold, 6700 Arlon, Belgique",
+      "horaires": "8h - 13h",
+      "couleur": "primary"
+    },
+    {
+      "date": "2026-12-18",
+      "titre": "Marché de Virton",
+      "lieu": "Marché de Virton — Avenue Bouvier",
+      "adresse": "Avenue Bouvier, 6760 Virton, Belgique",
+      "horaires": "8h - 13h",
+      "couleur": "leaf"
     }
   ]
 }
