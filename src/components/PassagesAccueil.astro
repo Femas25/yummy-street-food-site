@@ -1,0 +1,113 @@
+---
+// Module « Prochains passages » de l'accueil. Même source que le reste du site (src/data/evenements.json via src/lib/agenda.ts) :
+// HTML calculé au build, puis recalculé dans le navigateur à l'heure belge réelle (sortie en cours visible jusqu'à sa fin).
+import { Image } from 'astro:assets';
+import contact from '../data/contact.json';
+import fond from '../assets/menu/bowl-automne.jpg';
+import { prochainPassage, passagesAVenir, dateLongue, jourRelatif, itineraire } from '../lib/agenda';
+
+const maintenant = Date.now();
+const p = prochainPassage(maintenant);
+const autres = passagesAVenir(maintenant).filter((x) => !x.prive && x.id !== p?.id).slice(0, 3);
+const [jourSemaine = '', ...resteDate] = p ? dateLongue(p.date, maintenant).split(' ') : [];
+const jour = (d: string) => Number(d.slice(8));
+const petitJour = (d: string) =>
+  new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8), 12)).toLocaleDateString('fr-BE', { weekday: 'long', month: 'short', timeZone: 'UTC' });
+---
+
+<section id="prochain-passage" class="relative isolate overflow-hidden bg-primary-dark py-12 text-cream md:py-20" aria-labelledby="pp-titre" data-passages>
+  <Image src={fond} alt="" class="absolute inset-0 -z-20 h-full w-full object-cover" widths={[800, 1440, 1920]} sizes="100vw" quality={55} />
+  <div class="absolute inset-0 -z-10 bg-primary-dark/90" aria-hidden="true"></div>
+
+  <div class="container-y">
+    <div class="border-b-2 border-cream/80 pb-3">
+      <h2 id="pp-titre" class="font-heading text-3xl font-semibold text-cream md:text-5xl">Prochains passages</h2>
+    </div>
+
+    <div data-pp-plein hidden={!p} class="mt-8 grid gap-6 md:mt-10 md:grid-cols-[1.2fr_1fr] md:items-center md:gap-12">
+      <div>
+        <p class="kicker text-lime" data-pp-label>{p ? jourRelatif(p, maintenant) || 'Prochain passage' : ''}</p>
+        <p class="mt-2 font-heading font-semibold leading-[0.95] text-6xl sm:text-7xl md:text-8xl">
+          <span class="block capitalize text-cream" data-pp-jour>{jourSemaine}</span>
+          <span class="block text-lime" data-pp-date>{resteDate.join(' ')}</span>
+        </p>
+      </div>
+      <div>
+        <p class="font-heading text-2xl font-semibold text-cream md:text-3xl" data-pp-lieu>{p ? p.lieu : ''}</p>
+        <p class="mt-2 font-body text-base text-cream/80" data-pp-adresse>{p?.adresse ?? ''}</p>
+        <p class="mt-4"><span class="inline-block rounded-md bg-lime px-3 py-1 font-heading text-xl font-semibold text-primary-dark" data-pp-horaires>{p?.horaires}</span></p>
+        <a href={p?.adresse ? itineraire(p.adresse) : '#'} rel="noopener" class="btn-lime mt-5" data-pp-itineraire hidden={!p?.adresse}>Itinéraire</a>
+      </div>
+    </div>
+
+    <div data-pp-vide hidden={!!p} class="mt-8">
+      <p class="font-heading text-2xl font-semibold">Aucun passage annoncé pour le moment</p>
+      <p class="mt-2 font-body text-base text-cream/80">
+        Nos prochaines dates sont aussi annoncées sur
+        <a href={contact.reseaux.instagramUrl} target="_blank" rel="noopener noreferrer" class="underline">Instagram</a> et
+        <a href={contact.reseaux.facebookUrl} target="_blank" rel="noopener noreferrer" class="underline">Facebook</a>.
+      </p>
+    </div>
+
+    <ul class="mt-8 border-t border-cream/20 md:mt-12" data-pp-suivants hidden={autres.length === 0}>
+      {autres.map((x) => (
+        <li class={`grid grid-cols-[3.5rem_1fr] items-center gap-x-4 gap-y-1 border-b border-cream/20 py-4 sm:grid-cols-[5rem_1fr_auto] md:py-5 ${x.annule ? 'opacity-60' : ''}`}>
+          <div>
+            <p class="font-heading text-4xl font-semibold leading-none md:text-5xl">{jour(x.date)}</p>
+            <p class="mt-1 font-body text-[0.65rem] font-bold uppercase tracking-widest text-lime">{petitJour(x.date)}</p>
+          </div>
+          <div class={x.annule ? 'line-through' : ''}>
+            <p class="font-heading text-lg font-semibold md:text-2xl">{x.titre}</p>
+            <p class="font-body text-sm text-cream/80 md:text-base">{x.adresse ? x.adresse.replace(/, Belgique$/, '') : x.lieu}</p>
+          </div>
+          <p class={`col-start-2 font-heading text-lg sm:col-start-3 ${x.annule ? 'line-through' : ''}`}>{x.annule ? 'Annulé' : x.horaires}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-5"><a href="/localisation" class="lien-clair inline-flex min-h-[44px] items-center font-body font-semibold text-cream underline decoration-lime underline-offset-4">Voir toutes les dates →</a></p>
+  </div>
+</section>
+
+<script>
+  import { prochainPassage, passagesAVenir, dateLongue, jourRelatif, itineraire } from '../lib/agenda';
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const petitJour = (d: string) =>
+    new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8), 12)).toLocaleDateString('fr-BE', { weekday: 'long', month: 'short', timeZone: 'UTC' });
+
+  const rafraichir = () => {
+    const maintenant = Date.now();
+    const p = prochainPassage(maintenant);
+    document.querySelectorAll<HTMLElement>('[data-passages]').forEach((bloc) => {
+      const $ = <T extends HTMLElement>(sel: string) => bloc.querySelector<T>(sel)!;
+      $('[data-pp-plein]').hidden = !p;
+      $('[data-pp-vide]').hidden = !!p;
+      if (p) {
+        const [js, ...reste] = dateLongue(p.date, maintenant).split(' ');
+        $('[data-pp-label]').textContent = jourRelatif(p, maintenant) || 'Prochain passage';
+        $('[data-pp-jour]').textContent = js;
+        $('[data-pp-date]').textContent = reste.join(' ');
+        $('[data-pp-lieu]').textContent = p.lieu;
+        $('[data-pp-adresse]').textContent = p.adresse ?? '';
+        $('[data-pp-horaires]').textContent = p.horaires;
+        const it = $<HTMLAnchorElement>('[data-pp-itineraire]');
+        it.hidden = !p.adresse;
+        if (p.adresse) it.href = itineraire(p.adresse);
+      }
+      const autres = passagesAVenir(maintenant).filter((x) => !x.prive && x.id !== p?.id).slice(0, 3);
+      const ul = $('[data-pp-suivants]');
+      ul.hidden = autres.length === 0;
+      ul.innerHTML = autres
+        .map(
+          (x) => `<li class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 gap-y-1 border-b border-cream/20 py-4 sm:grid-cols-[5rem_1fr_auto] md:py-5 ${x.annule ? 'opacity-60' : ''}">
+          <div><p class="font-heading text-4xl font-semibold leading-none md:text-5xl">${Number(x.date.slice(8))}</p><p class="mt-1 font-body text-[0.65rem] font-bold uppercase tracking-widest text-lime">${esc(petitJour(x.date))}</p></div>
+          <div class="${x.annule ? 'line-through' : ''}"><p class="font-heading text-lg font-semibold md:text-2xl">${esc(x.titre)}</p><p class="font-body text-sm text-cream/80 md:text-base">${esc(x.adresse ? x.adresse.replace(/, Belgique$/, '') : x.lieu)}</p></div>
+          <p class="col-start-2 font-heading text-lg sm:col-start-3 ${x.annule ? 'line-through' : ''}">${x.annule ? 'Annulé' : esc(x.horaires)}</p></li>`
+        )
+        .join('');
+    });
+  };
+  rafraichir();
+  setInterval(rafraichir, 60_000);
+</script>
