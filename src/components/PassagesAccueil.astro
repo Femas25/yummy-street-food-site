@@ -3,7 +3,7 @@
 // HTML calculé au build, puis recalculé dans le navigateur à l'heure belge réelle (sortie en cours visible jusqu'à sa fin).
 import { Image } from 'astro:assets';
 import contact from '../data/contact.json';
-import fond from '../assets/menu/bowl-automne.jpg';
+import fond from '../assets/truck/remorque-yummy.jpg';
 import { prochainPassage, passagesAVenir, dateLongue, jourRelatif, itineraire } from '../lib/agenda';
 
 const maintenant = Date.now();
@@ -16,8 +16,9 @@ const petitJour = (d: string) =>
 ---
 
 <section id="prochain-passage" class="relative isolate overflow-hidden bg-primary-dark py-12 text-cream md:py-20" aria-labelledby="pp-titre" data-passages>
-  <Image src={fond} alt="" class="absolute inset-0 -z-20 h-full w-full object-cover" widths={[800, 1440, 1920]} sizes="100vw" quality={55} />
-  <div class="absolute inset-0 -z-10 bg-primary-dark/90" aria-hidden="true"></div>
+  <Image src={fond} alt="" class="absolute inset-0 -z-20 h-full w-full object-cover object-[40%_62%]" widths={[800, 1440, 1920]} sizes="100vw" quality={55} />
+  <div class="absolute inset-0 -z-10 bg-primary-dark/85" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-primary-dark to-transparent md:h-48" aria-hidden="true"></div>
 
   <div class="container-y">
     <div class="border-b-2 border-cream/80 pb-3">
@@ -29,7 +30,7 @@ const petitJour = (d: string) =>
         <p class="kicker text-lime" data-pp-label>{p ? jourRelatif(p, maintenant) || 'Prochain passage' : ''}</p>
         <p class="mt-2 font-heading font-semibold leading-[0.95] text-6xl sm:text-7xl md:text-8xl">
           <span class="block capitalize text-cream" data-pp-jour>{jourSemaine}</span>
-          <span class="block text-lime" data-pp-date>{resteDate.join(' ')}</span>
+          <span class="block text-cream" data-pp-date>{resteDate.join(' ')}</span>
         </p>
       </div>
       <div>
