@@ -206,7 +206,8 @@
       "lieu": "Marché d'Arlon — Place Léopold",
       "adresse": "Place Léopold, 6700 Arlon, Belgique",
       "horaires": "8h - 13h",
-      "couleur": "primary"
+      "couleur": "primary",
+      "statut": "annulé"
     },
     {
       "date": "2026-12-11",
