@@ -1,0 +1,8 @@
+{
+  "note": "Fermeture annoncée sur tout le site (bandeau sous le menu + encart sur « Où nous trouver »). Le bandeau s'affiche jusqu'à la date « fin » incluse (heure belge), puis disparaît tout seul. Pour retirer l'annonce plus tôt : mettre « actif » à false.",
+  "actif": true,
+  "debut": "2027-01-01",
+  "fin": "2027-01-31",
+  "titre": "Fermés tout le mois de janvier",
+  "message": "Yummy Street Food fait une pause du 1er au 31 janvier. On se retrouve en février !"
+}

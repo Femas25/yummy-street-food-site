@@ -1,0 +1,24 @@
+---
+// Bandeau « fermeture » sous le header, piloté par src/data/fermeture.json.
+// Rendu au build, puis masqué côté visiteur une fois la date « fin » passée (heure belge).
+import fermeture from '../data/fermeture.json';
+---
+
+{
+  fermeture.actif && (
+    <div id="fermeture-banner" data-fin={fermeture.fin} class="relative z-40 bg-primary-dark text-cream">
+      <p class="mx-auto max-w-6xl px-4 py-2 text-center font-body text-sm">
+        <span class="font-heading font-bold text-lime">{fermeture.titre}</span>
+        <span class="mx-1.5 text-mint" aria-hidden="true">·</span>
+        <span>{fermeture.message}</span>
+      </p>
+    </div>
+  )
+}
+
+<script>
+  import { todayInBelgium } from '../scripts/commande';
+
+  const el = document.getElementById('fermeture-banner');
+  if (el && todayInBelgium() > (el.dataset.fin ?? '')) el.remove();
+</script>

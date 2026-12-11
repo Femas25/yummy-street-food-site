@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProchainPassage from '../components/ProchainPassage.astro';
+import fermeture from '../data/fermeture.json';
 import planning from '../data/planning.json';
 import {
   tousLesPassages,
@@ -75,6 +76,15 @@ const hasProchainsPassages = planning.prochains_passages.length > 0;
 
   <div class="container-y py-8 md:py-12">
     <ProchainPassage class="mx-auto max-w-3xl lg:mx-0" />
+
+    {
+      fermeture.actif && (
+        <div data-fermeture data-fin={fermeture.fin} class="card mx-auto mt-6 max-w-3xl border-l-4 border-primary-dark p-5 lg:mx-0">
+          <p class="font-heading text-xl font-semibold text-primary-dark">{fermeture.titre}</p>
+          <p class="mt-1 font-body text-base text-muted">{fermeture.message}</p>
+        </div>
+      )
+    }
 
     <div class="mt-10 flex flex-col gap-10 lg:grid lg:grid-cols-[380px_1fr] lg:items-start lg:gap-12">
       <!-- Liste chronologique (avant la grille sur mobile) -->
@@ -396,4 +406,12 @@ const hasProchainsPassages = planning.prochains_passages.length > 0;
     render();
   });
   render();
+</script>
+
+<script>
+  import { todayInBelgium } from '../scripts/commande';
+
+  document.querySelectorAll<HTMLElement>('[data-fermeture]').forEach((el) => {
+    if (todayInBelgium() > (el.dataset.fin ?? '')) el.remove();
+  });
 </script>

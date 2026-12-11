@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import OrderBanner from '../components/OrderBanner.astro';
+import FermetureBanner from '../components/FermetureBanner.astro';
 import Footer from '../components/Footer.astro';
 import Statistiques from '../components/Statistiques.astro';
 import contact from '../data/contact.json';
@@ -98,6 +99,7 @@ const businessSchema = {
       Aller au contenu
     </a>
     <Header />
+    <FermetureBanner />
     <OrderBanner />
     <main id="contenu" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
