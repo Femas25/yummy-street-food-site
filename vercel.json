@@ -2,9 +2,25 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.yummy-streetfood.be" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.yummy-streetfood.be"
+        }
+      ],
       "destination": "https://yummy-streetfood.be/$1",
       "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
     }
   ]
 }
