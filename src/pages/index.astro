@@ -80,13 +80,14 @@ const apercu = [
         <div id="manege" class="manege" role="region" aria-labelledby="manege-titre" tabindex="0">
           {propositions.map((p, i) => (
             <figure class="manege-carte" data-nom={p.nom}>
-              <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={560}
+              <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={480}
                 src={p.src}
                 alt={p.alt}
                 class="h-full w-full select-none object-cover"
                 style={`object-position:${p.pos}`}
-                widths={[280, 420, 560]}
+                widths={[240, 360, 480]}
                 sizes="(min-width: 1024px) 240px, (min-width: 640px) 200px, 150px"
+                quality={62}
                 loading={i < 5 ? 'eager' : 'lazy'}
                 draggable="false"
               />
@@ -197,12 +198,13 @@ const apercu = [
     <div class="container-y grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12">
       <ProchainPassage lienAgenda />
       <div class="flex items-center gap-5 md:flex-col md:items-start">
-        <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={800}
+        <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={640}
           src={remorquePhoto}
           alt="La remorque Yummy Street Food, hayon ouvert et menu du jour à l'ardoise"
           class="aspect-square w-28 shrink-0 rounded-2xl object-cover object-[40%_62%] sm:w-36 md:aspect-[4/3] md:w-full"
-          widths={[240, 480, 800]}
+          widths={[144, 288, 480, 640]}
           sizes="(min-width: 768px) 45vw, 144px"
+          quality={60}
         />
         <div>
           <h2 class="font-heading text-xl font-semibold md:text-2xl">Repérez notre remorque verte</h2>
@@ -228,14 +230,14 @@ const apercu = [
         {
           apercu.map((plat) => (
             <li class="card overflow-hidden">
-              <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={800}
+              <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={640}
                 src={plat.src}
                 alt={plat.alt}
                 class="aspect-[4/3] w-full object-cover"
                 style={`object-position:${plat.pos}`}
-                widths={[360, 480, 640, 800]}
+                widths={[360, 480, 640]}
                 sizes="(min-width: 640px) 33vw, calc(100vw - 2rem)"
-                quality={68}
+                quality={60}
               />
               <div class="p-4">
                 <h3 class="font-heading text-xl font-semibold">{plat.nom}</h3>
@@ -252,13 +254,13 @@ const apercu = [
   <!-- Potager -->
   <section class="bg-mint py-12 md:py-16" aria-labelledby="potager-titre">
     <div class="container-y grid items-center gap-8 md:grid-cols-2 md:gap-12">
-      <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={1200}
+      <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={800}
         src={potagerPhoto}
         alt="Notre jardin et sa serre, entourés de fleurs"
         class="aspect-[16/9] w-full rounded-3xl object-cover object-[25%_50%] md:aspect-[4/3]"
-        widths={[480, 640, 800, 1200]}
+        widths={[360, 480, 640, 800]}
         sizes="(min-width: 768px) 50vw, calc(100vw - 2rem)"
-        quality={62}
+        quality={55}
       />
       <div>
         <p class="kicker text-primary-dark">Du potager à l'assiette</p>
@@ -274,13 +276,13 @@ const apercu = [
   <!-- Événements privés -->
   <section class="px-4 py-12 sm:px-6 md:py-16" aria-labelledby="evenements-titre">
     <div class="relative isolate mx-auto max-w-6xl overflow-hidden rounded-3xl bg-primary-dark">
-      <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={1800}
+      <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={1600}
         src={eventPhoto}
         alt=""
         class="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_60%]"
-        widths={[480, 800, 1200, 1800]}
+        widths={[480, 800, 1152, 1600]}
         sizes="(min-width: 1152px) 1152px, 100vw"
-        quality={60}
+        quality={50}
       />
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-primary-dark via-primary-dark/90 to-primary-dark/30 md:via-primary-dark/80"></div>
       <div class="max-w-xl px-6 py-12 text-cream md:px-12 md:py-16">
