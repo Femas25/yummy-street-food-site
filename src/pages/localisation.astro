@@ -60,6 +60,8 @@ const eventsForCalendar = passages.map((p) => ({
 }));
 
 const hasProchainsPassages = planning.prochains_passages.length > 0;
+import Faq from '../components/Faq.astro';
+import { faqLocalisation } from '../data/faq';
 ---
 
 <Layout
@@ -215,6 +217,7 @@ const hasProchainsPassages = planning.prochains_passages.length > 0;
   </div>
 
   {eventsSchema.map((schema) => <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  <Faq titre="Questions sur nos passages" id="faq-passages-titre" questions={faqLocalisation} />
 </Layout>
 
 <script>

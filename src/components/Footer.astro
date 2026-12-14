@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import contact from '../data/contact.json';
 import Mail from './icons/Mail.astro';
@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
 <footer class="bg-primary-dark text-cream">
   <div class="container-y grid gap-8 py-10 md:grid-cols-3">
     <div class="flex flex-col items-start gap-3">
-      <Image src={logo} alt="Yummy Street Food" width={1500} height={868} widths={[200, 400]} sizes="120px" class="h-14 w-auto" />
+      <Picture formats={['avif', 'webp']} fallbackFormat="webp" src={logo} alt="Yummy Street Food" width={200} widths={[100, 200, 300]} sizes="100px" loading="lazy" class="h-14 w-auto" />
       <p class="font-body text-sm text-mint">
         Food truck — Local • Végétal • Gourmand.
       </p>

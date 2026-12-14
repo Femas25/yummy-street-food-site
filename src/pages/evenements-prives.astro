@@ -1,7 +1,7 @@
 ---
 // Page de conversion pour l'événementiel privé : c'est l'URL à mettre dans les e-mails de prospection
 // (ajouter ?src=nom-campagne pour savoir d'où vient chaque demande de devis).
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import EventQuoteForm from '../components/EventQuoteForm.astro';
 import contact from '../data/contact.json';
@@ -61,8 +61,9 @@ const atouts = [
 ---
 
 <Layout
-  title="Événements privés : mariages, entreprises, anniversaires"
-  description="Food truck végétal pour vos événements privés, partout où vous êtes : mariages, séminaires, fêtes du personnel, anniversaires. Prestation sur mesure : starters, plats street food et desserts."
+  title="Événements privés"
+  fullTitle="Food truck pour événements privés | Yummy Street Food"
+  description="Food truck végétal pour vos événements privés : mariages, séminaires, fêtes du personnel, anniversaires. Starters, plats street food et desserts sur mesure."
 >
   <section class="bg-primary-dark text-cream">
     <div class="container-y grid items-center gap-8 py-10 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-16">
@@ -83,7 +84,7 @@ const atouts = [
           Ou appelez-nous : <a href={`tel:${contact.telephone.replace(/\s+/g, '')}`} class="whitespace-nowrap font-semibold text-cream underline underline-offset-4 hover:text-lime">{contact.telephone}</a>
         </p>
       </div>
-      <Image
+      <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={1080}
         src={remorquePhoto}
         alt="La remorque Yummy Street Food, hayon ouvert et menu du jour à l'ardoise"
         class="aspect-[4/3] w-full rounded-3xl object-cover object-[35%_70%] shadow-2xl md:aspect-[5/6] md:object-[50%_72%]"
@@ -122,7 +123,7 @@ const atouts = [
         {
           formules.map((f) => (
             <article class="card flex flex-col overflow-hidden">
-              <Image src={f.image} alt={f.alt} class="aspect-[4/3] w-full object-cover" style={`object-position:${f.pos}`} widths={[400, 640, 800]} sizes="(min-width: 768px) 33vw, calc(100vw - 2rem)" quality={68} />
+              <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={800} src={f.image} alt={f.alt} class="aspect-[4/3] w-full object-cover" style={`object-position:${f.pos}`} widths={[400, 640, 800]} sizes="(min-width: 768px) 33vw, calc(100vw - 2rem)" quality={68} />
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <h3 class="font-heading text-2xl font-semibold">{f.titre}</h3>
                 <ul class="flex flex-col gap-2 border-y border-primary-dark/10 py-3">
@@ -181,7 +182,7 @@ const atouts = [
             ))
           }
         </ol>
-        <Image
+        <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={800}
           src={bowlsVegetauxFleurs}
           alt="Deux bowls végétaux avec couscous, lentilles, radis, tomates et fleurs comestibles"
           class="mt-8 aspect-[16/9] w-full rounded-2xl object-cover object-[55%_62%]"

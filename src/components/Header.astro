@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 
 const navItems = [
@@ -19,7 +19,7 @@ const isContact = currentPath === '/contact';
 <header id="site-header" class="sticky top-0 z-50 bg-primary-dark text-cream shadow-[0_1px_0_rgba(250,245,234,0.08)]">
   <div class="container-y flex h-16 items-center gap-3 md:h-20">
     <a href="/" class="flex shrink-0 items-center" aria-label="Yummy Street Food, accueil">
-      <Image src={logo} alt="" width={1500} height={868} widths={[200, 400]} sizes="120px" loading="eager" class="h-11 w-auto md:h-14" />
+      <Picture formats={['avif', 'webp']} fallbackFormat="webp" src={logo} alt="" width={200} widths={[100, 200, 300]} sizes="100px" loading="eager" class="h-11 w-auto md:h-14" />
     </a>
 
     <nav aria-label="Navigation principale" class="ml-auto hidden md:block">

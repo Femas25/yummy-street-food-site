@@ -2,6 +2,8 @@
 // Nos propositions : pour ajouter une photo, l'importer ici (ex. import monPlat from '../assets/menu/mon-plat.jpg';)
 // puis l'ajouter au tableau `creations` : { src: monPlat, alt: 'Description du plat' }.
 import { Image } from 'astro:assets';
+import Faq from '../components/Faq.astro';
+import { faqMenu } from '../data/faq';
 import Layout from '../layouts/Layout.astro';
 import contact from '../data/contact.json';
 import sandwichLegumes from '../assets/menu/sandwich-legumes-truck.jpg';
@@ -70,7 +72,7 @@ const aBoire: Plat[] = [
       <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {aManger.filter((p) => p.photo).map((plat, i) => (
           <li class="card flex flex-col overflow-hidden">
-            <Image
+            <Image width={800}
               loading={i < 2 ? 'eager' : 'lazy'}
               fetchpriority={i < 2 ? 'high' : 'auto'}
               src={plat.photo!.src}
@@ -121,7 +123,7 @@ const aBoire: Plat[] = [
           </ul>
         </div>
         <aside class="card overflow-hidden lg:mt-[4.25rem]" aria-labelledby="saison-titre">
-          <Image
+          <Image width={800}
             src={bowlAutomne}
             alt="Bowl de saison garni de légumes, radis et sauce crémeuse"
             class="aspect-[4/3] w-full object-cover"
@@ -166,7 +168,7 @@ const aBoire: Plat[] = [
               aria-label={`Agrandir la photo : ${c.alt}`}
               aria-haspopup="dialog"
             >
-              <Image
+              <Image width={1200}
                 src={c.src}
                 alt={c.alt}
                 class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -198,6 +200,7 @@ const aBoire: Plat[] = [
     </button>
     <img id="lightbox-img" src="" alt="" class="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl" />
   </div>
+  <Faq titre="Questions sur notre menu" id="faq-menu-titre" questions={faqMenu} />
 </Layout>
 
 <script>

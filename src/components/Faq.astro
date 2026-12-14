@@ -1,0 +1,45 @@
+---
+// Foire aux questions réutilisable : affiche les questions/réponses ET le balisage schema.org FAQPage (JSON-LD)
+// à partir de la même liste, pour que le texte visible et le balisage ne divergent jamais.
+// Réponses en texte simple (pas de HTML) ; la réponse commence par la réponse directe.
+export interface QuestionReponse {
+  question: string;
+  reponse: string;
+}
+interface Props {
+  titre?: string;
+  /** Identifiant du titre (aria-labelledby) : unique par page. */
+  id?: string;
+  questions: QuestionReponse[];
+  /** Fond de la section : « mint » (défaut) ou « cream ». */
+  fond?: 'mint' | 'cream';
+}
+const { titre = 'Questions fréquentes', id = 'faq-titre', questions, fond = 'mint' } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map((q) => ({
+    '@type': 'Question',
+    name: q.question,
+    acceptedAnswer: { '@type': 'Answer', text: q.reponse },
+  })),
+};
+---
+
+<section class={`py-12 md:py-16 ${fond === 'mint' ? 'bg-mint' : 'border-t border-primary-dark/10'}`} aria-labelledby={id}>
+  <div class="container-y max-w-3xl">
+    <h2 id={id} class="font-heading text-3xl font-semibold md:text-4xl">{titre}</h2>
+    <dl class="mt-6 grid gap-4">
+      {
+        questions.map((q) => (
+          <div class="card p-5">
+            <dt class="font-heading text-lg font-semibold text-primary-dark">{q.question}</dt>
+            <dd class="mt-2 font-body text-base leading-relaxed text-anthracite">{q.reponse}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>
