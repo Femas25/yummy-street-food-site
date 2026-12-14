@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import contact from '../data/contact.json';
+import Adresse from './Adresse.astro';
 import Mail from './icons/Mail.astro';
 import Phone from './icons/Phone.astro';
 import Instagram from './icons/Instagram.astro';
@@ -17,6 +18,7 @@ const year = new Date().getFullYear();
       <p class="font-body text-sm text-mint">
         Food truck — Local • Végétal • Gourmand.
       </p>
+      <Adresse class="text-mint" />
     </div>
 
     <div>

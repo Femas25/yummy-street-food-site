@@ -1,0 +1,16 @@
+---
+// Adresse publique en texte (SEO local). Yummy est un food truck itinérant : pas de local ouvert au public,
+// donc uniquement la commune de base, la zone desservie et les adresses publiques des marchés réguliers.
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<address class:list={['not-italic font-body text-sm leading-relaxed', className]}>
+  <strong class="font-semibold">Yummy Street Food</strong> — food truck itinérant basé à 6760 Virton (Belgique).<br />
+  Zone desservie : Virton, Arlon, Gaume et province de Luxembourg.<br />
+  Points de vente réguliers :<br />
+  Marché d'Arlon, Place Léopold, 6700 Arlon, le jeudi ;<br />
+  Marché de Virton, Avenue Bouvier, 6760 Virton, le vendredi.
+</address>
