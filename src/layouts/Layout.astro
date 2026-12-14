@@ -43,7 +43,8 @@ const businessSchema = {
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Virton',
-    addressRegion: 'Luxembourg',
+    postalCode: '6760',
+    addressRegion: 'Province de Luxembourg',
     addressCountry: 'BE',
   },
   areaServed: [
@@ -52,6 +53,8 @@ const businessSchema = {
     { '@type': 'AdministrativeArea', name: 'Gaume' },
     { '@type': 'AdministrativeArea', name: 'Province de Luxembourg' },
   ],
+  // À COMPLÉTER : coordonnées GPS (geo) de la fiche Google si elle affiche un point. Food truck itinérant,
+  // sans local fixe : ne pas inventer de coordonnées. priceRange : non ajouté (aucun prix affiché sur le site).
   sameAs: [contact.reseaux.instagramUrl, contact.reseaux.facebookUrl, contact.reseaux.googleUrl],
   // Marchés réguliers : jeudi à Arlon (8h-13h), vendredi à Virton (8h30-13h) — voir src/data/evenements.json.
   // Les passages ponctuels (marchés de Noël, événements) restent décrits à part, en événements.
