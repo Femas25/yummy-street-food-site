@@ -52,7 +52,7 @@ export const faqMenu: QuestionReponse[] = [
   {
     question: 'Que propose Yummy Street Food au menu ?',
     reponse:
-      "Yummy Street Food propose des classiques de la street food en version végétale : burger, pita, chili sin carne, bowl et soupe. Côté boissons : kéfir, Loumonade (limonade brassée à Gouvy) cola ou pomme-cerise, et eau Valvert. La carte varie selon la saison et l'événement.",
+      "Yummy Street Food propose des classiques de la street food en version végétale : burger, pita, chili sin carne, bowl, soupes et croquettes de fromage maison. Côté boissons : kéfir, Loumonade (limonade brassée à Gouvy) cola ou pomme-cerise, et eau Valvert. La carte varie selon la saison et l'événement.",
   },
   qFaitMaison,
   qCommander,

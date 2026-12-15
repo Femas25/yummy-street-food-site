@@ -33,12 +33,13 @@ const creations: { src: ImageMetadata; alt: string }[] = [
 // Plats : noms et descriptions déjà validés. Prix : seulement s'ils sont fournis par Yummy (aucun pour l'instant).
 // Photo seulement quand elle montre vraiment le plat ; sinon carte texte.
 type Plat = { emoji: string; nom: string; desc: string; prix?: string; photo?: { src: ImageMetadata; alt: string; pos: string } };
-const aManger: Plat[] = [
+const aManger: (Plat & { photo: { src: ImageMetadata; alt: string; pos: string } })[] = [
   { emoji: '🍔', nom: 'Burger', desc: 'Le burger version végétale', photo: { src: burgerBetterave, alt: 'Burger à la betterave, salade et sauce', pos: '50% 55%' } },
   { emoji: '🥙', nom: 'Pita', desc: 'Pain pita généreusement garni', photo: { src: pitaGarniSauceBlanche, alt: 'Pita garni de protéines végétales, tomate, oignon rouge, salade et sauce blanche', pos: '55% 42%' } },
   { emoji: '🌶️', nom: 'Chili sin carne', desc: 'Haricots rouges, maïs, riz et nachos', photo: { src: bowlChili, alt: 'Chili sin carne : haricots rouges, maïs, riz, sauce crémeuse, coriandre et nachos', pos: '50% 50%' } },
   { emoji: '🥗', nom: 'Bowl', desc: 'Un bol plein de bonnes choses', photo: { src: bowlsVegetauxFleurs, alt: 'Deux bowls végétaux avec couscous, lentilles, radis, tomates et fleurs comestibles', pos: '55% 62%' } },
-  { emoji: '🍲', nom: 'Soupe', desc: 'Légumes du potager' },
+  { emoji: '🍲', nom: 'Soupes', desc: 'Soupes maison de saison', photo: { src: soupesPots, alt: 'Trois soupes maison en pots kraft sur le comptoir du chalet : potiron-potimarron, oignon gratinée avec croûton, pois', pos: '50% 55%' } },
+  { emoji: '🧀', nom: 'Croquettes de fromage', desc: 'Croquettes artisanales maison : champignon, poireau-fromage, fromage', photo: { src: croquettesBol, alt: 'Bol kraft de croquettes artisanales panées, décorées de persil, avec une sauce blanche', pos: '50% 50%' } },
 ];
 
 const aBoire: Plat[] = [
@@ -51,7 +52,7 @@ const aBoire: Plat[] = [
 
 <Layout
   title="Nos propositions"
-  description="Le menu du food truck Yummy Street Food : burger, pita, chili sin carne, bowl et soupe en version végétale, boissons locales. Carte variable selon la saison."
+  description="Le menu du food truck Yummy Street Food : burger, pita, chili sin carne, bowl, soupes et croquettes de fromage maison, boissons locales. Carte variable selon la saison."
 >
   <section class="bg-primary-dark text-cream">
     <div class="container-y py-10 md:py-14">
@@ -69,49 +70,34 @@ const aBoire: Plat[] = [
   <section class="py-12 md:py-16" aria-labelledby="manger-titre">
     <div class="container-y">
       <h2 id="manger-titre" class="font-heading text-3xl font-semibold md:text-4xl">À manger</h2>
-      <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        {aManger.filter((p) => p.photo).map((plat, i) => (
-          <li class="card flex flex-col overflow-hidden">
+      <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        {aManger.map((plat, i) => (
+          <li class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-primary-dark shadow-md sm:aspect-[4/3]">
             <Image width={800}
               loading={i < 2 ? 'eager' : 'lazy'}
               fetchpriority={i < 2 ? 'high' : 'auto'}
-              src={plat.photo!.src}
-              alt={plat.photo!.alt}
-              class="aspect-[4/3] w-full object-cover"
-              style={`object-position:${plat.photo!.pos}`}
+              src={plat.photo.src}
+              alt={plat.photo.alt}
+              class="absolute inset-0 h-full w-full object-cover"
+              style={`object-position:${plat.photo.pos}`}
               widths={[360, 480, 640, 800]}
               quality={65}
-              sizes="(min-width: 1024px) 25vw, 50vw"
+              sizes="(min-width: 1024px) 33vw, 50vw"
             />
-            <div class="flex flex-1 flex-col p-3 sm:p-4">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-                <h3 class="font-heading text-lg font-semibold sm:text-xl">{plat.nom}</h3>
-                {plat.prix && <p class="font-heading text-lg font-semibold text-primary-dark">{plat.prix}</p>}
-              </div>
-              <p class="mt-1 font-body text-sm text-muted sm:text-base">{plat.desc}</p>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-3 pt-14 text-left sm:p-4 sm:pt-16">
+              <h3 class="font-heading text-lg font-semibold leading-tight text-white sm:text-xl">{plat.nom}</h3>
+              <p class="mt-1 font-body text-xs leading-snug text-white/90 sm:text-sm">{plat.desc}</p>
             </div>
-          </li>
-        ))}
-      </ul>
-      <ul class="mt-3 grid gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-4">
-        {aManger.filter((p) => !p.photo).map((plat) => (
-          <li class="card flex items-center gap-4 p-4">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mint text-2xl" aria-hidden="true">{plat.emoji}</span>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-heading text-xl font-semibold">{plat.nom}</h3>
-              <p class="font-body text-base text-muted">{plat.desc}</p>
-            </div>
-            {plat.prix && <p class="font-heading text-lg font-semibold text-primary-dark">{plat.prix}</p>}
           </li>
         ))}
       </ul>
 
-      <div class="mt-12 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-start">
-        <div>
+      <div class="mt-12 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-stretch">
+        <div class="flex flex-col">
           <h2 class="font-heading text-3xl font-semibold md:text-4xl">À boire</h2>
-          <ul class="card mt-6 divide-y divide-primary-dark/10">
+          <ul class="card mt-6 flex flex-1 flex-col divide-y divide-primary-dark/10">
             {aBoire.map((item) => (
-              <li class="flex items-center gap-4 px-4 py-3">
+              <li class="flex items-center gap-4 px-4 py-3 lg:flex-1">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-xl" aria-hidden="true">{item.emoji}</span>
                 <div class="min-w-0 flex-1">
                   <h3 class="font-heading text-lg font-semibold">{item.nom}</h3>
@@ -122,20 +108,20 @@ const aBoire: Plat[] = [
             ))}
           </ul>
         </div>
-        <aside class="card overflow-hidden lg:mt-[4.25rem]" aria-labelledby="saison-titre">
+        <aside class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-primary-dark shadow-md lg:mt-[4rem] lg:aspect-auto lg:min-h-[22rem]" aria-labelledby="saison-titre">
           <Image width={800}
             src={bowlAutomne}
             alt="Bowl de saison garni de légumes, radis et sauce crémeuse"
-            class="aspect-[4/3] w-full object-cover"
+            class="absolute inset-0 h-full w-full object-cover"
             widths={[480, 640, 800]}
             sizes="(min-width: 1024px) 50vw, calc(100vw - 2rem)"
             quality={62}
           />
-          <div class="p-5">
-            <p class="kicker text-primary">Fait maison</p>
-            <h2 id="saison-titre" class="mt-1 font-heading text-2xl font-semibold">Au rythme des saisons</h2>
-            <p class="mt-2 font-body text-base text-muted">
-              Tous nos plats suivent les saisons : les garnitures, les sauces et la soupe changent avec les légumes du moment, bio et locaux autant que possible.
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-4 pt-20 text-left sm:p-5 sm:pt-24">
+            <p class="kicker text-lime">Fait maison</p>
+            <h2 id="saison-titre" class="mt-1 font-heading text-2xl font-semibold text-white">Au rythme des saisons</h2>
+            <p class="mt-2 font-body text-sm text-white/90 sm:text-base">
+              Tous nos plats suivent les saisons : les garnitures, les sauces et les soupes changent avec les légumes du moment, bio et locaux autant que possible.
             </p>
           </div>
         </aside>
