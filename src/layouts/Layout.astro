@@ -100,13 +100,13 @@ const businessSchema = {
   <body class="flex min-h-screen flex-col">
     <a
       href="#contenu"
-      class="sr-only z-[100] rounded-full bg-lime px-4 py-2 font-heading font-semibold text-primary-dark focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      class="sr-only z-[100] rounded-full bg-lime px-4 py-2 font-heading font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
     >
       Aller au contenu
     </a>
-    <Header />
     <FermetureBanner />
     <OrderBanner />
+    <Header />
     <main id="contenu" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>

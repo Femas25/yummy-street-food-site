@@ -8,10 +8,10 @@ const WEB3FORMS_ACCESS_KEY = '06bcfbd6-a51a-4c67-878c-47281f3aafd2';
 const telHref = `tel:${contact.telephone.replace(/\s+/g, '')}`;
 
 const field =
-  'w-full min-w-0 min-h-[44px] rounded-lg border border-anthracite/60 bg-white px-3 py-2 font-body text-base text-anthracite focus:border-primary-dark disabled:bg-cream disabled:text-muted';
-const label = 'font-body text-base font-semibold text-anthracite';
+  'w-full min-w-0 min-h-[44px] rounded-lg border border-mint/50 bg-[#062F1A] text-cream placeholder:text-muted px-3 py-2 font-body text-base text-mint focus:border-lime disabled:bg-[#0B4A2C] disabled:text-muted';
+const label = 'font-body text-base font-semibold text-mint';
 const opt = '<span class="font-normal text-muted">(facultatif)</span>';
-const check = 'flex min-h-[44px] cursor-pointer items-center gap-2 font-body text-sm text-anthracite';
+const check = 'flex min-h-[44px] cursor-pointer items-center gap-2 font-body text-sm text-mint';
 ---
 
 <div data-form-wrap="devis">
@@ -20,7 +20,7 @@ const check = 'flex min-h-[44px] cursor-pointer items-center gap-2 font-body tex
     action="https://api.web3forms.com/submit"
     method="POST"
     data-tel={contact.telephone}
-    class="flex flex-col gap-5 rounded-2xl border border-primary-dark/15 bg-white p-5 shadow-sm md:p-8"
+    class="flex flex-col gap-5 rounded-2xl border border-cream/15 bg-white/[0.06] p-5 shadow-sm md:p-8"
   >
     <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
     <input type="hidden" name="subject" value="🔴 NOUVELLE DEMANDE DE DEVIS — événement privé" />
@@ -65,7 +65,7 @@ const check = 'flex min-h-[44px] cursor-pointer items-center gap-2 font-body tex
         <label for="q-date" class={label}>Date de l'événement <Fragment set:html={opt} /></label>
         <input id="q-date" name="date_evenement" type="date" class={field} />
         <label class={check}>
-          <input type="checkbox" data-a-preciser="q-date" class="h-5 w-5 accent-primary-dark" />
+          <input type="checkbox" data-a-preciser="q-date" class="h-5 w-5 accent-lime" />
           Date encore à préciser
         </label>
       </div>
@@ -73,7 +73,7 @@ const check = 'flex min-h-[44px] cursor-pointer items-center gap-2 font-body tex
         <label for="q-guests" class={label}>Nombre d'invités <Fragment set:html={opt} /></label>
         <input id="q-guests" name="nombre_invites" type="number" min="1" inputmode="numeric" class={field} />
         <label class={check}>
-          <input type="checkbox" data-a-preciser="q-guests" class="h-5 w-5 accent-primary-dark" />
+          <input type="checkbox" data-a-preciser="q-guests" class="h-5 w-5 accent-lime" />
           Nombre encore à préciser
         </label>
       </div>
@@ -89,7 +89,7 @@ const check = 'flex min-h-[44px] cursor-pointer items-center gap-2 font-body tex
       <textarea id="q-message" name="message" rows="4" placeholder="Ambiance, horaires, contraintes du lieu, budget indicatif…" class={field}></textarea>
     </div>
 
-    <p data-form-error hidden role="alert" class="rounded-lg border-2 border-red-700 bg-red-50 px-4 py-3 font-body text-base text-red-800"></p>
+    <p data-form-error hidden role="alert" class="rounded-lg border-2 border-red-400 bg-red-950/70 px-4 py-3 font-body text-base text-red-200"></p>
 
     <div class="flex flex-col gap-3">
       <button type="submit" data-submit class="btn-dark w-full text-lg disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:self-start">
@@ -103,13 +103,13 @@ const check = 'flex min-h-[44px] cursor-pointer items-center gap-2 font-body tex
     <p data-form-status class="sr-only" aria-live="polite"></p>
   </form>
 
-  <div data-form-success hidden tabindex="-1" class="flex flex-col items-start gap-3 rounded-2xl border-2 border-primary-dark bg-white p-6 md:p-8">
-    <p class="kicker text-primary">Demande envoyée</p>
+  <div data-form-success hidden tabindex="-1" class="flex flex-col items-start gap-3 rounded-2xl border-2 border-lime bg-white/[0.06] p-6 md:p-8">
+    <p class="kicker text-lime">Demande envoyée</p>
     <h3 class="font-heading text-2xl font-semibold">Merci, votre demande est bien partie !</h3>
-    <p class="font-body text-base text-anthracite">
+    <p class="font-body text-base text-mint">
       Nous revenons vers vous avec une proposition adaptée à votre événement.
     </p>
-    <p class="font-body text-base text-anthracite">
+    <p class="font-body text-base text-mint">
       Une précision à ajouter ? Appelez-nous au <a href={telHref} class="lien">{contact.telephone}</a>.
     </p>
   </div>

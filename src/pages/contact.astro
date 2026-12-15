@@ -22,8 +22,8 @@ const canaux = [
   fullTitle="Contact et devis food truck à Virton | Yummy Street Food"
   description="Contactez Yummy Street Food : téléphone, e-mail, Instagram, Facebook et formulaire de contact. Demande de devis pour vos événements privés."
 >
-  <section class="bg-primary-dark text-cream">
-    <div class="container-y py-10 md:py-12">
+  <section class="fond-hero text-cream">
+    <div class="container-y pb-10 pt-[6.5rem] md:pb-12 md:pt-[8rem]">
       <p class="kicker text-lime">Contact</p>
       <h1 class="mt-2 font-heading text-4xl font-semibold text-cream md:text-5xl">Nous contacter</h1>
       <p class="mt-3 max-w-prose font-body text-lg text-mint">Une question, un événement à organiser ? Écrivez-nous ou appelez-nous directement.</p>
@@ -32,21 +32,21 @@ const canaux = [
 
   <div class="container-y grid grid-cols-[minmax(0,1fr)] gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-start lg:gap-14">
     <div class="flex flex-col gap-6">
-      <ul class="card divide-y divide-primary-dark/10">
+      <ul class="card divide-y divide-cream/10">
         {
           canaux.map(({ titre, texte, href, Icone, externe }) => (
             <li>
               <a
                 href={href}
                 {...(externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                class="flex min-h-[64px] items-center gap-4 px-5 py-3 hover:bg-mint"
+                class="flex min-h-[64px] items-center gap-4 px-5 py-3 hover:bg-cream/10"
               >
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-dark text-lime">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black/30 text-lime">
                   <Icone class="h-5 w-5" />
                 </span>
                 <span class="min-w-0">
                   <span class="block font-heading text-sm font-semibold uppercase tracking-wide text-muted">{titre}</span>
-                  <span class="block font-body text-base font-semibold text-primary-dark [overflow-wrap:anywhere]">{texte}</span>
+                  <span class="block font-body text-base font-semibold text-cream [overflow-wrap:anywhere]">{texte}</span>
                 </span>
               </a>
             </li>
@@ -56,13 +56,13 @@ const canaux = [
 
       <section class="card p-5 md:p-6" aria-labelledby="adresse-titre">
         <h2 id="adresse-titre" class="font-heading text-xl font-semibold">Où nous trouver</h2>
-        <Adresse class="mt-2 text-anthracite" />
-        <p class="mt-3 font-body text-sm"><a href="/localisation" class="font-semibold underline hover:text-primary">Voir le planning et les itinéraires</a></p>
+        <Adresse class="mt-2 text-mint" />
+        <p class="mt-3 font-body text-sm"><a href="/localisation" class="font-semibold underline hover:text-lime">Voir le planning et les itinéraires</a></p>
       </section>
 
       <aside class="card border-t-4 border-lime p-5 md:p-6" aria-labelledby="evt-titre">
         <h2 id="evt-titre" class="font-heading text-xl font-semibold">Un événement privé ?</h2>
-        <p class="mt-2 font-body text-base text-anthracite">
+        <p class="mt-2 font-body text-base text-mint">
           Mariage, anniversaire, fête de famille, événement d'entreprise : le truck Yummy se déplace et adapte son offre à
           votre lieu, votre nombre d'invités et votre budget.
         </p>

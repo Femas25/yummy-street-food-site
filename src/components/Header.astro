@@ -16,7 +16,9 @@ const currentPath = normalize(Astro.url.pathname);
 const isContact = currentPath === '/contact';
 ---
 
-<header id="site-header" class="sticky top-0 z-50 bg-primary-dark text-cream shadow-[0_1px_0_rgba(250,245,234,0.08)]">
+<!-- Header transparent posé sur le haut de la 1re section (marge négative = sa hauteur : le héros passe dessous).
+     Après un peu de défilement, ou menu mobile ouvert, il prend un fond vert foncé flouté (voir le script en bas). -->
+<header id="site-header" class="group/h sticky top-0 z-50 -mb-16 border-b border-transparent text-cream transition-[background-color,border-color,backdrop-filter] duration-300 data-[solide]:border-cream/10 data-[solide]:bg-primary-dark/90 data-[solide]:backdrop-blur-md md:-mb-20">
   <div class="container-y flex h-16 items-center gap-3 md:h-20">
     <a href="/" class="flex shrink-0 items-center" aria-label="Yummy Street Food, accueil">
       <Picture formats={['avif', 'webp']} fallbackFormat="webp" src={logo} alt="" width={200} widths={[100, 200, 300]} sizes="100px" loading="eager" class="h-11 w-auto md:h-14" />
@@ -65,7 +67,7 @@ const isContact = currentPath === '/contact';
     </button>
   </div>
 
-  <nav id="menu-mobile" aria-label="Navigation principale" hidden class="border-t border-cream/10 bg-primary-dark md:hidden">
+  <nav id="menu-mobile" aria-label="Navigation principale" hidden class="border-t border-cream/10 bg-primary-dark/95 backdrop-blur-md md:hidden">
     <ul class="container-y flex flex-col py-2">
       {
         navItems.map((item) => (
@@ -102,6 +104,16 @@ const isContact = currentPath === '/contact';
     if (open) menu.querySelector<HTMLAnchorElement>('a')?.focus();
     else if (restoreFocus) toggle.focus();
   };
+  const header = document.getElementById('site-header');
+  const majFond = () => {
+    const solide = window.scrollY > 24 || toggle?.getAttribute('aria-expanded') === 'true';
+    header?.toggleAttribute('data-solide', solide);
+  };
+  window.addEventListener('scroll', majFond, { passive: true });
+  toggle?.addEventListener('click', () => setTimeout(majFond));
+  document.addEventListener('keydown', () => setTimeout(majFond));
+  menu?.addEventListener('click', () => setTimeout(majFond));
+  majFond();
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') setOpen(false, true);

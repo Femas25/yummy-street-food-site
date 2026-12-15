@@ -1,0 +1,49 @@
+---
+// Carte plat : photo plein cadre, coins arrondis, titre + courte description en blanc sur dégradé sombre en bas à gauche.
+// Utilisée sur /menu (« À manger ») et sur l'accueil (« Quelques classiques ») : un seul style à maintenir.
+import { Image } from 'astro:assets';
+
+interface Props {
+  nom: string;
+  desc: string;
+  src: ImageMetadata;
+  alt: string;
+  /** object-position de la photo (cadrage). */
+  pos?: string;
+  /** Photo chargée en priorité (cartes visibles d'emblée). */
+  prioritaire?: boolean;
+  /** Ratio de la carte (classes Tailwind). Défaut : 4/5 sur mobile, 4/3 dès sm. */
+  ratio?: string;
+  /** Attribut sizes de l'image. */
+  sizes?: string;
+}
+const {
+  nom,
+  desc,
+  src,
+  alt,
+  pos = '50% 50%',
+  prioritaire = false,
+  ratio = 'aspect-[4/5] sm:aspect-[4/3]',
+  sizes = '(min-width: 1024px) 33vw, 50vw',
+} = Astro.props;
+---
+
+<li class={`relative overflow-hidden rounded-2xl bg-primary-dark shadow-md ${ratio}`}>
+  <Image
+    width={800}
+    loading={prioritaire ? 'eager' : 'lazy'}
+    fetchpriority={prioritaire ? 'high' : 'auto'}
+    src={src}
+    alt={alt}
+    class="absolute inset-0 h-full w-full object-cover"
+    style={`object-position:${pos}`}
+    widths={[360, 480, 640, 800]}
+    quality={65}
+    sizes={sizes}
+  />
+  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-3 pt-14 text-left sm:p-4 sm:pt-16">
+    <h3 class="font-heading text-lg font-semibold leading-tight text-white sm:text-xl">{nom}</h3>
+    <p class="mt-1 font-body text-xs leading-snug text-white/90 sm:text-sm">{desc}</p>
+  </div>
+</li>

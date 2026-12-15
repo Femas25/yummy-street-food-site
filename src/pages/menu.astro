@@ -2,6 +2,7 @@
 // Nos propositions : pour ajouter une photo, l'importer ici (ex. import monPlat from '../assets/menu/mon-plat.jpg';)
 // puis l'ajouter au tableau `creations` : { src: monPlat, alt: 'Description du plat' }.
 import { Image } from 'astro:assets';
+import CartePlat from '../components/CartePlat.astro';
 import Faq from '../components/Faq.astro';
 import { faqMenu } from '../data/faq';
 import Layout from '../layouts/Layout.astro';
@@ -54,8 +55,8 @@ const aBoire: Plat[] = [
   title="Nos propositions"
   description="Le menu du food truck Yummy Street Food : burger, pita, chili sin carne, bowl, soupes et croquettes de fromage maison, boissons locales. Carte variable selon la saison."
 >
-  <section class="bg-primary-dark text-cream">
-    <div class="container-y py-10 md:py-14">
+  <section class="fond-hero text-cream">
+    <div class="container-y pb-10 pt-[6.5rem] md:pb-14 md:pt-[8.5rem]">
       <p class="kicker text-lime">Le menu</p>
       <h1 class="mt-2 font-heading text-4xl font-semibold text-cream md:text-5xl">Nos propositions</h1>
       <p class="mt-4 max-w-prose font-body text-lg leading-relaxed text-mint">
@@ -72,38 +73,22 @@ const aBoire: Plat[] = [
       <h2 id="manger-titre" class="font-heading text-3xl font-semibold md:text-4xl">À manger</h2>
       <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {aManger.map((plat, i) => (
-          <li class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-primary-dark shadow-md sm:aspect-[4/3]">
-            <Image width={800}
-              loading={i < 2 ? 'eager' : 'lazy'}
-              fetchpriority={i < 2 ? 'high' : 'auto'}
-              src={plat.photo.src}
-              alt={plat.photo.alt}
-              class="absolute inset-0 h-full w-full object-cover"
-              style={`object-position:${plat.photo.pos}`}
-              widths={[360, 480, 640, 800]}
-              quality={65}
-              sizes="(min-width: 1024px) 33vw, 50vw"
-            />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-3 pt-14 text-left sm:p-4 sm:pt-16">
-              <h3 class="font-heading text-lg font-semibold leading-tight text-white sm:text-xl">{plat.nom}</h3>
-              <p class="mt-1 font-body text-xs leading-snug text-white/90 sm:text-sm">{plat.desc}</p>
-            </div>
-          </li>
+          <CartePlat nom={plat.nom} desc={plat.desc} src={plat.photo.src} alt={plat.photo.alt} pos={plat.photo.pos} prioritaire={i < 2} />
         ))}
       </ul>
 
       <div class="mt-12 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-stretch">
         <div class="flex flex-col">
           <h2 class="font-heading text-3xl font-semibold md:text-4xl">À boire</h2>
-          <ul class="card mt-6 flex flex-1 flex-col divide-y divide-primary-dark/10">
+          <ul class="card mt-6 flex flex-1 flex-col divide-y divide-cream/10">
             {aBoire.map((item) => (
               <li class="flex items-center gap-4 px-4 py-3 lg:flex-1">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-xl" aria-hidden="true">{item.emoji}</span>
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream/10 text-xl" aria-hidden="true">{item.emoji}</span>
                 <div class="min-w-0 flex-1">
                   <h3 class="font-heading text-lg font-semibold">{item.nom}</h3>
                   <p class="font-body text-sm text-muted">{item.desc}</p>
                 </div>
-                {item.prix && <p class="font-heading font-semibold text-primary-dark">{item.prix}</p>}
+                {item.prix && <p class="font-heading font-semibold text-cream">{item.prix}</p>}
               </li>
             ))}
           </ul>
@@ -127,10 +112,10 @@ const aBoire: Plat[] = [
         </aside>
       </div>
 
-      <div class="mt-10 rounded-2xl border-2 border-primary-dark/15 bg-paper p-5 md:flex md:items-center md:justify-between md:gap-6">
+      <div class="mt-10 rounded-2xl border-2 border-cream/15 bg-white/[0.06] p-5 md:flex md:items-center md:justify-between md:gap-6">
         <div>
           <h2 class="font-heading text-xl font-semibold">Allergènes</h2>
-          <p class="mt-1 font-body text-base text-anthracite">
+          <p class="mt-1 font-body text-base text-mint">
             Pour connaître les allergènes d'un plat, demandez-nous au truck ou par téléphone.
           </p>
         </div>
@@ -141,7 +126,7 @@ const aBoire: Plat[] = [
     </div>
   </section>
 
-  <section class="border-t border-primary-dark/10 py-12 md:py-16" aria-labelledby="images-titre">
+  <section class="border-t border-cream/10 py-12 md:py-16" aria-labelledby="images-titre">
     <div class="container-y">
       <h2 id="images-titre" class="font-heading text-3xl font-semibold md:text-4xl">En images</h2>
       <p class="mt-2 font-body text-base text-muted">Touchez une photo pour l'agrandir.</p>

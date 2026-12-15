@@ -19,7 +19,7 @@ const lieuRetrait = commande.lieuRetrait?.trim() || '';
 const retraitTexte = lieuRetrait ? `Lieu de retrait : ${lieuRetrait}.` : 'Lieu de retrait confirmé lors de notre appel.';
 const telHref = `tel:${contact.telephone.replace(/\s+/g, '')}`;
 const inputClass =
-  'min-h-[44px] rounded-lg border border-anthracite/60 bg-white px-3 py-2 font-body text-base focus:border-primary-dark';
+  'min-h-[44px] rounded-lg border border-mint/50 bg-[#062F1A] text-cream placeholder:text-muted px-3 py-2 font-body text-base focus:border-lime';
 ---
 
 <div id="formulaire" class="scroll-mt-24">
@@ -32,7 +32,7 @@ const inputClass =
   data-subject-commande={SUBJECT_COMMANDE}
   data-libelle={commande.libelle}
   data-creneaux={JSON.stringify(creneaux)}
-  class="flex flex-col gap-5 rounded-2xl border border-primary-dark/15 bg-white p-5 shadow-sm md:p-8"
+  class="flex flex-col gap-5 rounded-2xl border border-cream/15 bg-white/[0.06] p-5 shadow-sm md:p-8"
 >
   <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
   <input type="hidden" name="subject" value={SUBJECT_CONTACT} />
@@ -43,47 +43,47 @@ const inputClass =
 
   <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
     <div class="flex min-w-0 flex-col gap-1">
-      <label for="name" class="font-body text-base font-semibold text-anthracite">Nom</label>
+      <label for="name" class="font-body text-base font-semibold text-mint">Nom</label>
       <input
         id="name"
         name="name"
         type="text"
         required
-        class="w-full min-w-0 min-h-[44px] rounded-lg border border-anthracite/60 bg-white px-3 py-2 font-body text-base focus:border-primary-dark"
+        class="w-full min-w-0 min-h-[44px] rounded-lg border border-mint/50 bg-[#062F1A] text-cream placeholder:text-muted px-3 py-2 font-body text-base focus:border-lime"
       />
     </div>
 
     <div class="flex min-w-0 flex-col gap-1">
-      <label for="email" class="font-body text-base font-semibold text-anthracite">E-mail</label>
+      <label for="email" class="font-body text-base font-semibold text-mint">E-mail</label>
       <input
         id="email"
         name="email"
         type="email"
         required
-        class="w-full min-w-0 min-h-[44px] rounded-lg border border-anthracite/60 bg-white px-3 py-2 font-body text-base focus:border-primary-dark"
+        class="w-full min-w-0 min-h-[44px] rounded-lg border border-mint/50 bg-[#062F1A] text-cream placeholder:text-muted px-3 py-2 font-body text-base focus:border-lime"
       />
     </div>
   </div>
 
   <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
     <div class="flex min-w-0 flex-col gap-1">
-      <label for="phone" class="font-body text-base font-semibold text-anthracite">Téléphone</label>
+      <label for="phone" class="font-body text-base font-semibold text-mint">Téléphone</label>
       <input
         id="phone"
         name="phone"
         type="tel"
         autocomplete="tel"
         required
-        class="w-full min-w-0 min-h-[44px] rounded-lg border border-anthracite/60 bg-white px-3 py-2 font-body text-base focus:border-primary-dark"
+        class="w-full min-w-0 min-h-[44px] rounded-lg border border-mint/50 bg-[#062F1A] text-cream placeholder:text-muted px-3 py-2 font-body text-base focus:border-lime"
       />
     </div>
 
     <div class="flex min-w-0 flex-col gap-1">
-      <label for="event_type" class="font-body text-base font-semibold text-anthracite">Type d'événement <span class="font-normal text-muted">(facultatif)</span></label>
+      <label for="event_type" class="font-body text-base font-semibold text-mint">Type d'événement <span class="font-normal text-muted">(facultatif)</span></label>
       <select
         id="event_type"
         name="event_type"
-        class="w-full min-w-0 min-h-[44px] rounded-lg border border-anthracite/60 bg-white px-3 py-2 font-body text-base focus:border-primary-dark"
+        class="w-full min-w-0 min-h-[44px] rounded-lg border border-mint/50 bg-[#062F1A] text-cream placeholder:text-muted px-3 py-2 font-body text-base focus:border-lime"
       >
         <option value="">Sélectionnez...</option>
         <option value={commande.libelle} data-commande disabled>🛵 {commande.libelle} (fermé aujourd'hui)</option>
@@ -96,18 +96,18 @@ const inputClass =
     </div>
   </div>
 
-  <fieldset id="order-panel" hidden disabled class="flex flex-col gap-4 rounded-xl border-2 border-lime bg-mint/60 p-4 md:p-5">
-    <legend class="rounded-full bg-lime px-3 py-1 font-heading text-sm font-bold text-primary-dark">🛵 {commande.libelle}</legend>
-    <p class="font-body text-sm text-anthracite">Choisissez vos quantités :</p>
+  <fieldset id="order-panel" hidden disabled class="flex flex-col gap-4 rounded-xl border-2 border-lime bg-forest p-4 md:p-5">
+    <legend class="rounded-full bg-lime px-3 py-1 font-heading text-sm font-bold text-ink">🛵 {commande.libelle}</legend>
+    <p class="font-body text-sm text-mint">Choisissez vos quantités :</p>
     <ul class="flex flex-col gap-2">
       {
         commande.produits.map((p) => (
-          <li class="flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2 shadow-sm">
-            <span class="font-heading font-semibold text-primary-dark">
+          <li class="flex items-center justify-between gap-3 rounded-lg bg-white/[0.06] px-3 py-2 shadow-sm">
+            <span class="font-heading font-semibold text-cream">
               <span aria-hidden="true">{p.emoji}</span> {p.nom}
             </span>
             <span class="flex items-center gap-2">
-              <button type="button" data-step="-1" class="h-8 w-8 rounded-full bg-mint font-heading text-lg font-bold text-primary-dark hover:bg-lime" aria-label={`Retirer un ${p.nom}`}>−</button>
+              <button type="button" data-step="-1" class="h-8 w-8 rounded-full bg-lime font-heading text-lg font-bold text-ink hover:bg-[#d0e63a]" aria-label={`Retirer un ${p.nom}`}>−</button>
               <input
                 type="number"
                 data-nom={p.nom}
@@ -116,7 +116,7 @@ const inputClass =
                 value="0"
                 inputmode="numeric"
                 aria-label={`Quantité ${p.nom}`}
-                class="w-12 rounded-lg border border-anthracite/20 py-1 text-center font-body text-sm font-bold"
+                class="w-12 rounded-lg border border-cream/30 bg-[#062F1A] text-cream py-1 text-center font-body text-sm font-bold"
               />
               <button type="button" data-step="1" class="h-8 w-8 rounded-full bg-primary font-heading text-lg font-bold text-cream hover:bg-primary-dark" aria-label={`Ajouter un ${p.nom}`}>+</button>
             </span>
@@ -124,53 +124,53 @@ const inputClass =
         ))
       }
     </ul>
-    <p id="order-error" hidden class="font-body text-sm font-bold text-red-700">Ajoutez au moins un produit à votre commande.</p>
+    <p id="order-error" hidden class="font-body text-sm font-bold text-red-300">Ajoutez au moins un produit à votre commande.</p>
     <div role="radiogroup" aria-labelledby="mode-label" class="flex flex-col gap-2">
-      <p id="mode-label" class="font-body text-base font-semibold text-anthracite">À emporter ou à livrer ?</p>
+      <p id="mode-label" class="font-body text-base font-semibold text-mint">À emporter ou à livrer ?</p>
       <div class="grid grid-cols-2 gap-2">
-        <label class="flex cursor-pointer items-center gap-2 rounded-lg border-2 border-anthracite/15 bg-white px-3 py-2 text-left leading-tight font-heading text-sm font-semibold text-primary-dark shadow-sm has-[:checked]:border-primary has-[:checked]:bg-lime">
-          <input type="radio" name="mode" value="À emporter (retrait)" required class="accent-primary" />
+        <label class="flex cursor-pointer items-center gap-2 rounded-lg border-2 border-cream/20 bg-white/[0.06] px-3 py-2 text-left leading-tight font-heading text-sm font-semibold text-cream shadow-sm has-[:checked]:border-primary has-[:checked]:bg-lime">
+          <input type="radio" name="mode" value="À emporter (retrait)" required class="accent-lime" />
           <span class="flex flex-col"><span class="whitespace-nowrap">🛍️ À emporter</span><span class="font-body text-xs font-normal">retrait sur place</span></span>
         </label>
-        <label class="flex cursor-pointer items-center gap-2 rounded-lg border-2 border-anthracite/15 bg-white px-3 py-2 text-left leading-tight font-heading text-sm font-semibold text-primary-dark shadow-sm has-[:checked]:border-primary has-[:checked]:bg-lime">
-          <input type="radio" name="mode" value="À livrer" required class="accent-primary" />
+        <label class="flex cursor-pointer items-center gap-2 rounded-lg border-2 border-cream/20 bg-white/[0.06] px-3 py-2 text-left leading-tight font-heading text-sm font-semibold text-cream shadow-sm has-[:checked]:border-primary has-[:checked]:bg-lime">
+          <input type="radio" name="mode" value="À livrer" required class="accent-lime" />
           <span class="flex flex-col"><span class="whitespace-nowrap">🛵 À livrer</span><span class="font-body text-xs font-normal">à votre adresse</span></span>
         </label>
       </div>
-      <p id="retrait-info" hidden class="font-body text-xs text-anthracite">📍 {retraitTexte}</p>
+      <p id="retrait-info" hidden class="font-body text-xs text-mint">📍 {retraitTexte}</p>
     </div>
     <div class="grid gap-4 md:grid-cols-3">
       <div id="adresse-wrap" class="flex flex-col gap-1 md:col-span-2">
-        <label for="adresse" class="font-body text-base font-semibold text-anthracite">Adresse de livraison</label>
+        <label for="adresse" class="font-body text-base font-semibold text-mint">Adresse de livraison</label>
         <input id="adresse" name="adresse" type="text" autocomplete="street-address" class={inputClass} />
       </div>
       <div class="flex min-w-0 flex-col gap-1">
-        <label for="heure" class="font-body text-base font-semibold text-anthracite">Heure souhaitée</label>
+        <label for="heure" class="font-body text-base font-semibold text-mint">Heure souhaitée</label>
         <input id="heure" name="heure" type="time" required min={creneaux[0]?.[0]} max={creneaux.at(-1)?.[1]} step="300" aria-describedby="heure-aide" class={inputClass} />
         <p id="heure-aide" class="font-body text-xs text-muted">Créneaux : {creneauxTexte}</p>
       </div>
     </div>
-    <p id="heure-error" hidden class="font-body text-sm font-bold text-red-700">Choisissez une heure dans nos créneaux : {creneauxTexte}.</p>
+    <p id="heure-error" hidden class="font-body text-sm font-bold text-red-300">Choisissez une heure dans nos créneaux : {creneauxTexte}.</p>
     <p class="font-body text-xs text-muted">Nous vous recontacterons pour valider la commande. Pensez à indiquer votre téléphone.</p>
-    <p class="font-body text-xs text-anthracite">
-      Aussi par téléphone (<a href={telHref} class="font-bold text-primary hover:underline">{contact.telephone}</a>),
-      <a href={contact.reseaux.facebookUrl} target="_blank" rel="noopener" class="font-bold text-primary hover:underline">Messenger</a>
-      et <a href={contact.reseaux.instagramUrl} target="_blank" rel="noopener" class="font-bold text-primary hover:underline">Instagram</a>.
+    <p class="font-body text-xs text-mint">
+      Aussi par téléphone (<a href={telHref} class="font-bold text-lime hover:underline">{contact.telephone}</a>),
+      <a href={contact.reseaux.facebookUrl} target="_blank" rel="noopener" class="font-bold text-lime hover:underline">Messenger</a>
+      et <a href={contact.reseaux.instagramUrl} target="_blank" rel="noopener" class="font-bold text-lime hover:underline">Instagram</a>.
     </p>
   </fieldset>
 
   <div class="flex min-w-0 flex-col gap-1">
-    <label for="message" class="font-body text-base font-semibold text-anthracite">Message<span id="message-optional" hidden class="font-normal text-muted"> (facultatif)</span></label>
+    <label for="message" class="font-body text-base font-semibold text-mint">Message<span id="message-optional" hidden class="font-normal text-muted"> (facultatif)</span></label>
     <textarea
       id="message"
       name="message"
       rows="5"
       required
-      class="w-full min-w-0 min-h-[44px] rounded-lg border border-anthracite/60 bg-white px-3 py-2 font-body text-base focus:border-primary-dark"
+      class="w-full min-w-0 min-h-[44px] rounded-lg border border-mint/50 bg-[#062F1A] text-cream placeholder:text-muted px-3 py-2 font-body text-base focus:border-lime"
     ></textarea>
   </div>
 
-  <p id="form-error" hidden role="alert" class="rounded-lg border-2 border-red-700 bg-red-50 px-4 py-3 font-body text-base text-red-800">
+  <p id="form-error" hidden role="alert" class="rounded-lg border-2 border-red-400 bg-red-950/70 px-4 py-3 font-body text-base text-red-200">
     L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou appelez-nous au {contact.telephone}. Votre message est conservé.
   </p>
 
@@ -186,17 +186,17 @@ const inputClass =
   <p id="form-status" class="sr-only" aria-live="polite"></p>
 </form>
 
-<div id="form-success" hidden tabindex="-1" class="flex flex-col items-center gap-3 rounded-2xl border-2 border-primary-dark bg-white p-8 text-center shadow-sm">
+<div id="form-success" hidden tabindex="-1" class="flex flex-col items-center gap-3 rounded-2xl border-2 border-lime bg-white/[0.06] p-8 text-center shadow-sm">
   <span class="text-4xl" aria-hidden="true">✅</span>
-  <h2 class="font-heading text-2xl font-bold text-primary-dark">Demande bien prise en compte !</h2>
-  <p id="success-commande" hidden class="font-body text-anthracite">
+  <h2 class="font-heading text-2xl font-bold text-cream">Demande bien prise en compte !</h2>
+  <p id="success-commande" hidden class="font-body text-mint">
     Nous vous recontacterons pour valider la commande<span id="success-mode"></span>.
   </p>
-  <p id="success-retrait" hidden class="font-body text-sm text-anthracite">📍 {retraitTexte}</p>
-  <p id="success-contact" class="font-body text-anthracite">Merci pour votre message, nous vous répondrons dès que possible.</p>
+  <p id="success-retrait" hidden class="font-body text-sm text-mint">📍 {retraitTexte}</p>
+  <p id="success-contact" class="font-body text-mint">Merci pour votre message, nous vous répondrons dès que possible.</p>
   <p class="font-body text-sm text-muted">
     Une question ? Appelez-nous au
-    <a href={telHref} class="font-bold text-primary hover:underline">{contact.telephone}</a>
+    <a href={telHref} class="font-bold text-lime hover:underline">{contact.telephone}</a>
   </p>
 </div>
 </div>

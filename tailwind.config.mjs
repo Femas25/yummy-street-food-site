@@ -10,13 +10,15 @@ export default {
           DEFAULT: '#0C7C5E', // Vert émeraude (remorque) — liens et boutons secondaires (contraste 4,9:1 sur crème)
           dark: '#083E23', // Vert profond (corps du logo) — header, footer, titres, boutons principaux
         },
+        forest: '#0B4A2C', // Vert forêt (second ton foncé du site, déjà dans le dégradé du héros) — alternance des sections
+        ink: '#083E23', // Vert profond pour le TEXTE posé sur du citron
         lime: '#BED70B', // Vert citron ("Street Food" du logo) — accent : CTA sur fond vert, surbrillances (jamais en texte sur fond clair)
         leaf: '#5FB98A', // Vert feuille moyen — décor
         mint: '#E4EFE2', // Vert menthe très pâle — fonds doux, texte secondaire sur fond vert
-        cream: '#FAF5EA', // Crème chaud — fond principal
+        cream: '#FAF5EA', // Crème chaud — TEXTE et filets sur fond vert (plus de fond crème depuis 12/2026)
         paper: '#FFFDF8', // Blanc chaud — cartes
         anthracite: '#303030', // Texte courant
-        muted: '#55554F', // Texte secondaire (contraste ≥ 7:1 sur crème)
+        muted: '#B9D4C3', // Texte secondaire sur fond vert foncé (contraste ≥ 7:1 sur #083E23 et #0B4A2C)
       },
       fontFamily: {
         // Fredoka (titres, lettrage rond dans l'esprit du logo) + Lato (texte courant).

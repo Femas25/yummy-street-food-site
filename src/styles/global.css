@@ -43,14 +43,15 @@
   }
 
   body {
-    @apply bg-cream font-body text-anthracite antialiased;
+    @apply bg-primary-dark font-body text-mint antialiased;
+    color-scheme: dark;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-heading text-primary-dark;
+    @apply font-heading text-cream;
     text-wrap: balance;
   }
 
@@ -59,11 +60,11 @@
     scroll-margin-top: 5.5rem;
   }
 
-  /* Focus visible partout : anneau vert profond + halo citron, lisible sur fond clair comme sur fond vert. */
+  /* Focus visible partout : anneau citron + halo vert profond, lisible sur le fond vert du site. */
   :focus-visible {
-    outline: 3px solid #083e23;
+    outline: 3px solid #bed70b;
     outline-offset: 2px;
-    box-shadow: 0 0 0 6px #bed70b;
+    box-shadow: 0 0 0 6px #083e23;
     border-radius: 0.5rem;
   }
 
@@ -80,22 +81,38 @@
 
   /* Boutons : hauteur mini 44 px (cible tactile). */
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center font-heading text-base font-semibold leading-tight transition-colors duration-200;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl px-6 py-3 text-center font-heading text-base font-semibold leading-tight transition-colors duration-200;
   }
   .btn-lime {
     @apply btn bg-lime text-primary-dark hover:bg-[#d0e63a];
   }
   .btn-dark {
-    @apply btn bg-primary-dark text-cream hover:bg-primary;
+    @apply btn bg-primary text-cream hover:bg-[#0A6A50];
   }
   .btn-outline {
-    @apply btn border-2 border-primary-dark text-primary-dark hover:bg-primary-dark hover:text-cream;
+    @apply btn border-2 border-lime text-lime hover:bg-lime hover:text-ink;
   }
   .btn-outline-light {
-    @apply btn border-2 border-cream text-cream hover:bg-cream hover:text-primary-dark;
+    @apply btn border-2 border-cream text-cream hover:bg-cream hover:text-ink;
   }
   .btn-sm {
-    @apply min-h-[44px] px-4 py-2 text-sm;
+    @apply min-h-[44px] px-5 py-2 text-sm;
+  }
+
+  /* Fond des bandeaux-titres et du héros : dégradé vert déjà utilisé sur l'accueil. */
+  .fond-hero {
+    background: radial-gradient(120% 130% at 30% 0%, #0C5C3F 0%, #0B4A2C 45%, #083E23 100%);
+  }
+
+  /* Champs de formulaire : fond vert très sombre, texte crème (contraste AA), listes déroulantes sombres. */
+  input,
+  select,
+  textarea {
+    @apply text-cream;
+  }
+  ::placeholder {
+    color: #b9d4c3;
+    opacity: 1;
   }
 
   .kicker {
@@ -103,11 +120,11 @@
   }
 
   .card {
-    @apply rounded-2xl bg-paper shadow-[0_1px_2px_rgba(8,62,35,0.06),0_8px_24px_-12px_rgba(8,62,35,0.18)];
+    @apply rounded-2xl border border-cream/10 bg-white/[0.06] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)];
   }
 
   .lien {
-    @apply font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
+    @apply font-semibold text-lime underline decoration-lime/50 underline-offset-4 hover:decoration-lime;
   }
 }
 
