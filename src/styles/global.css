@@ -38,16 +38,16 @@
 @tailwind utilities;
 
 @layer base {
-  /* Thème clair par défaut : fond blanc pur, textes vert profond. */
+  /* Thème clair par défaut : fond vert très pâle (#EAF4EC, alternance #DCEDE1), cartes et champs en blanc pur, textes vert profond. */
   :root {
-    --c-bg: 255 255 255;
-    --c-alt: 241 246 242;
+    --c-bg: 234 244 236;
+    --c-alt: 220 237 225;
     --c-card: 255 255 255;
     --c-field: 255 255 255;
     --c-text: 8 62 35;
     --c-body: 38 56 46;
     --c-muted: 74 90 80;
-    --c-accent: 12 124 94;
+    --c-accent: 10 107 80;
     --c-ring: 8 62 35;
     --c-halo: 190 215 11;
   }

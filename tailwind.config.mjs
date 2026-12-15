@@ -11,11 +11,11 @@ export default {
           dark: '#083E23', // Vert profond (corps du logo) — header, footer, titres, boutons principaux
         },
         // Jetons « thémés » : fond blanc par défaut, vert foncé dans les zones .sur-vert / .fond-hero (voir global.css).
-        page: 'rgb(var(--c-bg) / <alpha-value>)', // Fond de page : blanc pur
-        alt: 'rgb(var(--c-alt) / <alpha-value>)', // Fond de section alterné : gris-vert très clair
+        page: 'rgb(var(--c-bg) / <alpha-value>)', // Fond de page : vert très pâle
+        alt: 'rgb(var(--c-alt) / <alpha-value>)', // Fond de section alterné : vert pâle un cran plus soutenu
         card: 'rgb(var(--c-card) / <alpha-value>)',
         field: 'rgb(var(--c-field) / <alpha-value>)',
-        accent: 'rgb(var(--c-accent) / <alpha-value>)', // Kickers, liens : vert émeraude sur blanc, citron sur vert
+        accent: 'rgb(var(--c-accent) / <alpha-value>)', // Kickers, liens : vert émeraude profond sur vert pâle, citron sur vert
         ink: '#083E23', // Vert profond pour le TEXTE posé sur du citron
         lime: '#BED70B', // Vert citron ("Street Food" du logo) — accent : CTA sur fond vert, surbrillances (jamais en texte sur fond clair)
         leaf: '#5FB98A', // Vert feuille moyen — décor
