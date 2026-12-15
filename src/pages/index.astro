@@ -189,11 +189,7 @@ const apercu = [
         new IntersectionObserver((entrees) => { visible = entrees[0].isIntersecting; demarrer(); }).observe(scene);
       }
       const lancer = () => { pret = true; demarrer(); };
-      // Le manège reste immobile (première position déjà dessinée) jusqu'au premier geste du visiteur :
-      // aucune animation ne tourne pendant le chargement, ce qui libère le processeur du téléphone.
-      const gestes = ['pointerdown', 'pointermove', 'touchstart', 'scroll', 'keydown', 'wheel'];
-      const auPremierGeste = () => { gestes.forEach((g) => window.removeEventListener(g, auPremierGeste)); lancer(); };
-      gestes.forEach((g) => window.addEventListener(g, auPremierGeste, { once: true, passive: true }));
+      if (document.readyState === 'complete') lancer(); else window.addEventListener('load', lancer, { once: true });
     }
   </script>
 
