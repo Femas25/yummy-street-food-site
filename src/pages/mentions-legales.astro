@@ -7,9 +7,14 @@ import contact from '../data/contact.json';
   title="Mentions légales"
   description="Mentions légales de Yummy Street Food : identification de l'entreprise, hébergement et informations légales."
 >
-  <section class="mx-auto max-w-3xl px-4 pb-16 pt-28 md:pt-36">
-    <h1 class="reveal mb-8 text-center font-heading text-3xl font-extrabold text-cream md:text-4xl">Mentions légales</h1>
+  <section class="fond-hero text-cream">
+    <div class="container-y pb-10 pt-[6.5rem] md:pb-12 md:pt-[8rem]">
+      <h1 class="font-heading text-4xl font-semibold text-cream md:text-5xl">Mentions légales</h1>
+      
+    </div>
+  </section>
 
+  <section class="mx-auto max-w-3xl px-4 py-12 md:py-16">
     <div class="reveal flex flex-col gap-8 font-body text-mint" style="--reveal-delay:80ms">
       <div>
         <h2 class="mb-2 font-heading text-lg font-bold text-cream">Éditeur du site</h2>
@@ -24,11 +29,11 @@ import contact from '../data/contact.json';
           </li>
           <li>
             <strong>Email :</strong>{' '}
-            <a href={`mailto:${contact.email}`} class="text-lime hover:underline">{contact.email}</a>
+            <a href={`mailto:${contact.email}`} class="text-accent hover:underline">{contact.email}</a>
           </li>
           <li>
             <strong>Téléphone :</strong>{' '}
-            <a href={`tel:${contact.telephone.replace(/\s+/g, '')}`} class="text-lime hover:underline">{contact.telephone}</a>
+            <a href={`tel:${contact.telephone.replace(/\s+/g, '')}`} class="text-accent hover:underline">{contact.telephone}</a>
           </li>
         </ul>
       </div>
@@ -37,7 +42,7 @@ import contact from '../data/contact.json';
         <h2 class="mb-2 font-heading text-lg font-bold text-cream">Hébergement</h2>
         <p>
           Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis —
-          <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" class="text-lime hover:underline">vercel.com</a>.
+          <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">vercel.com</a>.
         </p>
       </div>
 
@@ -53,8 +58,8 @@ import contact from '../data/contact.json';
         <h2 class="mb-2 font-heading text-lg font-bold text-cream">Contact</h2>
         <p>
           Pour toute question relative à ces mentions légales, vous pouvez nous contacter via notre{' '}
-          <a href="/contact" class="text-lime hover:underline">page Contact</a> ou par email à{' '}
-          <a href={`mailto:${contact.email}`} class="text-lime hover:underline">{contact.email}</a>.
+          <a href="/contact" class="text-accent hover:underline">page Contact</a> ou par email à{' '}
+          <a href={`mailto:${contact.email}`} class="text-accent hover:underline">{contact.email}</a>.
         </p>
       </div>
     </div>

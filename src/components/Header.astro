@@ -18,7 +18,7 @@ const isContact = currentPath === '/contact';
 
 <!-- Header transparent posé sur le haut de la 1re section (marge négative = sa hauteur : le héros passe dessous).
      Après un peu de défilement, ou menu mobile ouvert, il prend un fond vert foncé flouté (voir le script en bas). -->
-<header id="site-header" class="group/h sticky top-0 z-50 -mb-16 border-b border-transparent text-cream transition-[background-color,border-color,backdrop-filter] duration-300 data-[solide]:border-cream/10 data-[solide]:bg-primary-dark/90 data-[solide]:backdrop-blur-md md:-mb-20">
+<header id="site-header" class="sur-vert group/h sticky top-0 z-50 -mb-16 text-cream transition-[background-color,box-shadow,backdrop-filter] duration-300 data-[solide]:shadow-[0_1px_0_rgba(250,245,234,0.1)] data-[solide]:bg-primary-dark/90 data-[solide]:backdrop-blur-md md:-mb-20">
   <div class="container-y flex h-16 items-center gap-3 md:h-20">
     <a href="/" class="flex shrink-0 items-center" aria-label="Yummy Street Food, accueil">
       <Picture formats={['avif', 'webp']} fallbackFormat="webp" src={logo} alt="" width={200} widths={[100, 200, 300]} sizes="100px" loading="eager" class="h-11 w-auto md:h-14" />
@@ -32,7 +32,7 @@ const isContact = currentPath === '/contact';
               <a
                 href={item.href}
                 aria-current={currentPath === item.href ? 'page' : undefined}
-                class="flex min-h-[44px] items-center rounded-full px-3.5 font-heading text-[0.95rem] font-medium text-cream transition-colors hover:text-lime aria-[current=page]:text-lime lg:px-4"
+                class="flex min-h-[44px] items-center rounded-full px-3.5 font-heading text-[0.95rem] font-medium text-cream transition-colors hover:text-accent aria-[current=page]:text-accent lg:px-4"
               >
                 {item.label}
               </a>
@@ -75,7 +75,7 @@ const isContact = currentPath === '/contact';
             <a
               href={item.href}
               aria-current={currentPath === item.href ? 'page' : undefined}
-              class="flex min-h-[48px] items-center rounded-xl px-3 font-heading text-lg font-medium text-cream hover:bg-cream/10 aria-[current=page]:text-lime"
+              class="flex min-h-[48px] items-center rounded-xl px-3 font-heading text-lg font-medium text-cream hover:bg-cream/10 aria-[current=page]:text-accent"
             >
               {item.label}
             </a>
@@ -83,7 +83,7 @@ const isContact = currentPath === '/contact';
         ))
       }
       <li>
-        <a href="/galerie" aria-current={currentPath === '/galerie' ? 'page' : undefined} class="flex min-h-[48px] items-center rounded-xl px-3 font-heading text-lg font-medium text-cream hover:bg-cream/10 aria-[current=page]:text-lime">
+        <a href="/galerie" aria-current={currentPath === '/galerie' ? 'page' : undefined} class="flex min-h-[48px] items-center rounded-xl px-3 font-heading text-lg font-medium text-cream hover:bg-cream/10 aria-[current=page]:text-accent">
           Galerie photos
         </a>
       </li>

@@ -11,7 +11,7 @@ import Facebook from './icons/Facebook.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-cream/10 bg-[#062E1A] text-cream">
+<footer class="sur-vert border-t border-cream/10 bg-[#062E1A] text-cream">
   <div class="container-y grid gap-8 py-10 md:grid-cols-3">
     <div class="flex flex-col items-start gap-3">
       <Picture formats={['avif', 'webp']} fallbackFormat="webp" src={logo} alt="Yummy Street Food" width={200} widths={[100, 200, 300]} sizes="100px" loading="lazy" class="h-14 w-auto" />
@@ -22,34 +22,34 @@ const year = new Date().getFullYear();
     </div>
 
     <div>
-      <h2 class="mb-3 font-heading text-sm font-semibold uppercase tracking-[0.14em] text-lime">Navigation</h2>
+      <h2 class="mb-3 font-heading text-sm font-semibold uppercase tracking-[0.14em] text-accent">Navigation</h2>
       <ul class="flex flex-col gap-1 font-body text-sm [&_a]:inline-block [&_a]:py-1.5">
-        <li><a href="/menu" class="hover:text-lime">Nos propositions</a></li>
-        <li><a href="/localisation" class="hover:text-lime">Où nous trouver</a></li>
-        <li><a href="/galerie" class="hover:text-lime">Galerie photos</a></li>
-        <li><a href="/evenements-prives" class="hover:text-lime">Événements privés</a></li>
-        <li><a href="/contact" class="hover:text-lime">Contact</a></li>
+        <li><a href="/menu" class="hover:text-accent">Nos propositions</a></li>
+        <li><a href="/localisation" class="hover:text-accent">Où nous trouver</a></li>
+        <li><a href="/galerie" class="hover:text-accent">Galerie photos</a></li>
+        <li><a href="/evenements-prives" class="hover:text-accent">Événements privés</a></li>
+        <li><a href="/contact" class="hover:text-accent">Contact</a></li>
       </ul>
     </div>
 
     <div>
-      <h2 class="mb-3 font-heading text-sm font-semibold uppercase tracking-[0.14em] text-lime">Contact</h2>
+      <h2 class="mb-3 font-heading text-sm font-semibold uppercase tracking-[0.14em] text-accent">Contact</h2>
       <ul class="flex flex-col gap-1 font-body text-sm [&_a]:inline-block [&_a]:py-1.5">
         <li class="flex items-center gap-2">
-          <Mail class="h-4 w-4 shrink-0 text-lime" />
-          <a href={`mailto:${contact.email}`} class="hover:text-lime">{contact.email}</a>
+          <Mail class="h-4 w-4 shrink-0 text-accent" />
+          <a href={`mailto:${contact.email}`} class="hover:text-accent">{contact.email}</a>
         </li>
         <li class="flex items-center gap-2">
-          <Phone class="h-4 w-4 shrink-0 text-lime" />
-          <a href={`tel:${contact.telephone.replace(/\s+/g, '')}`} class="hover:text-lime">{contact.telephone}</a>
+          <Phone class="h-4 w-4 shrink-0 text-accent" />
+          <a href={`tel:${contact.telephone.replace(/\s+/g, '')}`} class="hover:text-accent">{contact.telephone}</a>
         </li>
         <li class="flex items-center gap-2">
-          <Instagram class="h-4 w-4 shrink-0 text-lime" />
-          <a href={contact.reseaux.instagramUrl} target="_blank" rel="noopener noreferrer" class="hover:text-lime">{contact.reseaux.instagram}</a>
+          <Instagram class="h-4 w-4 shrink-0 text-accent" />
+          <a href={contact.reseaux.instagramUrl} target="_blank" rel="noopener noreferrer" class="hover:text-accent">{contact.reseaux.instagram}</a>
         </li>
         <li class="flex items-center gap-2">
-          <Facebook class="h-4 w-4 shrink-0 text-lime" />
-          <a href={contact.reseaux.facebookUrl} target="_blank" rel="noopener noreferrer" class="hover:text-lime">{contact.reseaux.facebook}</a>
+          <Facebook class="h-4 w-4 shrink-0 text-accent" />
+          <a href={contact.reseaux.facebookUrl} target="_blank" rel="noopener noreferrer" class="hover:text-accent">{contact.reseaux.facebook}</a>
         </li>
       </ul>
     </div>
@@ -58,9 +58,9 @@ const year = new Date().getFullYear();
   <div class="border-t border-primary/40 px-4 py-4 text-center font-body text-xs text-mint">
     <p>© {year} Yummy Street Food — Tous droits réservés.</p>
     <p class="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1">
-      <a href="/mentions-legales" class="inline-block py-1.5 hover:text-lime hover:underline">Mentions légales</a>
+      <a href="/mentions-legales" class="inline-block py-1.5 hover:text-accent hover:underline">Mentions légales</a>
       <span aria-hidden="true">·</span>
-      <a href="/politique-de-confidentialite" class="inline-block py-1.5 hover:text-lime hover:underline">Politique de confidentialité</a>
+      <a href="/politique-de-confidentialite" class="inline-block py-1.5 hover:text-accent hover:underline">Politique de confidentialité</a>
     </p>
   </div>
 </footer>

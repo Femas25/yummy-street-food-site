@@ -48,7 +48,7 @@ const apercu = [
   description="Yummy Street Food, food truck de street food végétale à Virton et en Gaume : prochain passage, menu, événements privés."
 >
   <!-- Héros : logo Yummy à gauche, défilement de nos propositions à droite (empilés sur mobile) -->
-  <section class="relative isolate overflow-hidden bg-primary-dark text-cream">
+  <section class="sur-vert relative isolate overflow-hidden bg-primary-dark text-cream">
     <div
       class="pointer-events-none absolute inset-0 -z-10"
       style="background: radial-gradient(120% 90% at 30% 0%, #0C5C3F 0%, #0B4A2C 45%, #083E23 100%);"
@@ -222,7 +222,7 @@ const apercu = [
     <div class="container-y">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="kicker text-lime">Au menu</p>
+          <p class="kicker text-accent">Au menu</p>
           <h2 id="apercu-titre" class="mt-1 font-heading text-3xl font-semibold md:text-4xl">Quelques classiques</h2>
         </div>
         <a href="/menu" class="btn-outline btn-sm">Voir le menu</a>
@@ -239,7 +239,7 @@ const apercu = [
   </section>
 
   <!-- Potager -->
-  <section class="bg-forest py-12 md:py-16" aria-labelledby="potager-titre">
+  <section class="bg-alt py-12 md:py-16" aria-labelledby="potager-titre">
     <div class="container-y grid items-center gap-8 md:grid-cols-2 md:gap-12">
       <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={800}
         src={potagerPhoto}
@@ -250,7 +250,7 @@ const apercu = [
         quality={55}
       />
       <div>
-        <p class="kicker text-lime">Du potager à l'assiette</p>
+        <p class="kicker text-accent">Du potager à l'assiette</p>
         <h2 id="potager-titre" class="mt-1 font-heading text-3xl font-semibold md:text-4xl">Les légumes de saison de notre potager</h2>
         <p class="mt-4 max-w-prose font-body text-lg leading-relaxed text-mint">
           Nos recettes suivent les saisons et ce que donne notre potager, avec des produits bio et locaux autant que possible.
@@ -262,7 +262,7 @@ const apercu = [
 
   <!-- Événements privés -->
   <section class="px-4 py-12 sm:px-6 md:py-16" aria-labelledby="evenements-titre">
-    <div class="relative isolate mx-auto max-w-6xl overflow-hidden rounded-3xl bg-primary-dark">
+    <div class="sur-vert relative isolate mx-auto max-w-6xl overflow-hidden rounded-3xl bg-primary-dark">
       <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={1600}
         src={eventPhoto}
         alt=""
@@ -273,7 +273,7 @@ const apercu = [
       />
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-primary-dark via-primary-dark/90 to-primary-dark/30 md:via-primary-dark/80"></div>
       <div class="max-w-xl px-6 py-12 text-cream md:px-12 md:py-16">
-        <p class="kicker text-lime">Événements privés</p>
+        <p class="kicker text-accent">Événements privés</p>
         <h2 id="evenements-titre" class="mt-2 font-heading text-3xl font-semibold text-cream md:text-4xl">Un événement à organiser ?</h2>
         <p class="mt-4 font-body text-lg leading-relaxed text-cream">
           Mariages, anniversaires, fêtes d'entreprise, festivals : notre remorque s'installe chez vous et régale vos invités avec une street food végétale faite maison.

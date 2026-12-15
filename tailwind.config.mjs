@@ -10,15 +10,20 @@ export default {
           DEFAULT: '#0C7C5E', // Vert émeraude (remorque) — liens et boutons secondaires (contraste 4,9:1 sur crème)
           dark: '#083E23', // Vert profond (corps du logo) — header, footer, titres, boutons principaux
         },
-        forest: '#0B4A2C', // Vert forêt (second ton foncé du site, déjà dans le dégradé du héros) — alternance des sections
+        // Jetons « thémés » : fond blanc par défaut, vert foncé dans les zones .sur-vert / .fond-hero (voir global.css).
+        page: 'rgb(var(--c-bg) / <alpha-value>)', // Fond de page : blanc pur
+        alt: 'rgb(var(--c-alt) / <alpha-value>)', // Fond de section alterné : gris-vert très clair
+        card: 'rgb(var(--c-card) / <alpha-value>)',
+        field: 'rgb(var(--c-field) / <alpha-value>)',
+        accent: 'rgb(var(--c-accent) / <alpha-value>)', // Kickers, liens : vert émeraude sur blanc, citron sur vert
         ink: '#083E23', // Vert profond pour le TEXTE posé sur du citron
         lime: '#BED70B', // Vert citron ("Street Food" du logo) — accent : CTA sur fond vert, surbrillances (jamais en texte sur fond clair)
         leaf: '#5FB98A', // Vert feuille moyen — décor
-        mint: '#E4EFE2', // Vert menthe très pâle — fonds doux, texte secondaire sur fond vert
-        cream: '#FAF5EA', // Crème chaud — TEXTE et filets sur fond vert (plus de fond crème depuis 12/2026)
+        mint: 'rgb(var(--c-body) / <alpha-value>)', // Texte courant (vert très foncé sur blanc, menthe sur vert)
+        cream: 'rgb(var(--c-text) / <alpha-value>)', // Texte principal et titres (vert profond sur blanc, crème sur vert) ; filets en transparence
         paper: '#FFFDF8', // Blanc chaud — cartes
         anthracite: '#303030', // Texte courant
-        muted: '#B9D4C3', // Texte secondaire sur fond vert foncé (contraste ≥ 7:1 sur #083E23 et #0B4A2C)
+        muted: 'rgb(var(--c-muted) / <alpha-value>)', // Texte secondaire
       },
       fontFamily: {
         // Fredoka (titres, lettrage rond dans l'esprit du logo) + Lato (texte courant).

@@ -38,13 +38,41 @@
 @tailwind utilities;
 
 @layer base {
+  /* Thème clair par défaut : fond blanc pur, textes vert profond. */
+  :root {
+    --c-bg: 255 255 255;
+    --c-alt: 241 246 242;
+    --c-card: 255 255 255;
+    --c-field: 255 255 255;
+    --c-text: 8 62 35;
+    --c-body: 38 56 46;
+    --c-muted: 74 90 80;
+    --c-accent: 12 124 94;
+    --c-ring: 8 62 35;
+    --c-halo: 190 215 11;
+  }
+  /* Zones vertes (héros, bandeaux-titres, header, pied de page, bandeau) : mêmes jetons, version sur fond vert. */
+  .sur-vert,
+  .fond-hero {
+    --c-bg: 8 62 35;
+    --c-alt: 11 74 44;
+    --c-card: 19 82 52;
+    --c-field: 6 47 26;
+    --c-text: 250 245 234;
+    --c-body: 228 239 226;
+    --c-muted: 185 212 195;
+    --c-accent: 190 215 11;
+    --c-ring: 190 215 11;
+    --c-halo: 8 62 35;
+    color: rgb(var(--c-text));
+    color-scheme: dark;
+  }
   html {
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-primary-dark font-body text-mint antialiased;
-    color-scheme: dark;
+    @apply bg-page font-body text-mint antialiased;
   }
 
   h1,
@@ -60,11 +88,11 @@
     scroll-margin-top: 5.5rem;
   }
 
-  /* Focus visible partout : anneau citron + halo vert profond, lisible sur le fond vert du site. */
+  /* Focus visible partout : anneau vert profond + halo citron sur blanc, l'inverse sur les zones vertes. */
   :focus-visible {
-    outline: 3px solid #bed70b;
+    outline: 3px solid rgb(var(--c-ring));
     outline-offset: 2px;
-    box-shadow: 0 0 0 6px #083e23;
+    box-shadow: 0 0 0 6px rgb(var(--c-halo));
     border-radius: 0.5rem;
   }
 
@@ -84,16 +112,25 @@
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl px-6 py-3 text-center font-heading text-base font-semibold leading-tight transition-colors duration-200;
   }
   .btn-lime {
-    @apply btn bg-lime text-primary-dark hover:bg-[#d0e63a];
+    @apply btn bg-lime text-primary-dark ring-1 ring-primary-dark/15 hover:bg-[#d0e63a];
   }
   .btn-dark {
-    @apply btn bg-primary text-cream hover:bg-[#0A6A50];
+    @apply btn bg-primary-dark text-white hover:bg-primary;
   }
   .btn-outline {
-    @apply btn border-2 border-lime text-lime hover:bg-lime hover:text-ink;
+    @apply btn border-2 border-primary-dark text-primary-dark hover:bg-primary-dark hover:text-white;
   }
   .btn-outline-light {
     @apply btn border-2 border-cream text-cream hover:bg-cream hover:text-ink;
+  }
+  /* Sur fond vert : bouton secondaire émeraude, contour citron. */
+  .sur-vert .btn-dark,
+  .fond-hero .btn-dark {
+    @apply bg-primary text-cream hover:bg-[#0A6A50];
+  }
+  .sur-vert .btn-outline,
+  .fond-hero .btn-outline {
+    @apply border-lime text-lime hover:bg-lime hover:text-ink;
   }
   .btn-sm {
     @apply min-h-[44px] px-5 py-2 text-sm;
@@ -104,14 +141,14 @@
     background: radial-gradient(120% 130% at 30% 0%, #0C5C3F 0%, #0B4A2C 45%, #083E23 100%);
   }
 
-  /* Champs de formulaire : fond vert très sombre, texte crème (contraste AA), listes déroulantes sombres. */
+  /* Champs de formulaire : fond blanc, texte vert profond (contraste AA). */
   input,
   select,
   textarea {
     @apply text-cream;
   }
   ::placeholder {
-    color: #b9d4c3;
+    color: rgb(var(--c-muted));
     opacity: 1;
   }
 
@@ -120,11 +157,11 @@
   }
 
   .card {
-    @apply rounded-2xl border border-cream/10 bg-white/[0.06] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)];
+    @apply rounded-2xl border border-cream/10 bg-card shadow-[0_1px_2px_rgba(8,62,35,0.06),0_8px_24px_-12px_rgba(8,62,35,0.18)];
   }
 
   .lien {
-    @apply font-semibold text-lime underline decoration-lime/50 underline-offset-4 hover:decoration-lime;
+    @apply font-semibold text-accent underline decoration-accent/50 underline-offset-4 hover:decoration-accent;
   }
 }
 
