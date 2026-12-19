@@ -253,7 +253,12 @@ import { faqLocalisation } from '../data/faq';
   setInterval(majListe, 60_000);
 </script>
 
-<script define:vars={{ eventsForCalendar, couleurs }}>
+<script type="application/json" id="cal-data" set:html={JSON.stringify({ eventsForCalendar, couleurs })} />
+
+<script>
+  // Données du calendrier lues dans le bloc JSON ci-dessus (plus de script écrit dans la page : compatible CSP sans 'unsafe-inline').
+  {
+  const { eventsForCalendar, couleurs } = JSON.parse(document.getElementById('cal-data')?.textContent ?? '{}');
   const grid = document.getElementById('cal-grid');
   const label = document.getElementById('cal-label');
   const prevBtn = document.getElementById('cal-prev');
@@ -409,6 +414,7 @@ import { faqLocalisation } from '../data/faq';
     render();
   });
   render();
+  }
 </script>
 
 <script>
