@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import contact from '../data/contact.json';
+import miseAJour from '../data/mise-a-jour.json';
 import Adresse from './Adresse.astro';
 import Mail from './icons/Mail.astro';
 import Phone from './icons/Phone.astro';
@@ -9,6 +10,7 @@ import Instagram from './icons/Instagram.astro';
 import Facebook from './icons/Facebook.astro';
 
 const year = new Date().getFullYear();
+const dateMaj = new Date(`${miseAJour.date}T12:00:00Z`).toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Brussels' });
 ---
 
 <footer class="sur-vert border-t border-cream/10 bg-[#062E1A] text-cream">
@@ -57,6 +59,7 @@ const year = new Date().getFullYear();
 
   <div class="border-t border-primary/40 px-4 py-4 text-center font-body text-xs text-mint">
     <p>© {year} Yummy Street Food — Tous droits réservés.</p>
+    <p class="mt-1">Mis à jour le <time datetime={miseAJour.date}>{dateMaj}</time></p>
     <p class="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1">
       <a href="/mentions-legales" class="inline-block py-1.5 hover:text-accent hover:underline">Mentions légales</a>
       <span aria-hidden="true">·</span>

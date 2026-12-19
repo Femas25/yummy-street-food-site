@@ -5,6 +5,7 @@ import FermetureBanner from '../components/FermetureBanner.astro';
 import Footer from '../components/Footer.astro';
 import Statistiques from '../components/Statistiques.astro';
 import contact from '../data/contact.json';
+import miseAJour from '../data/mise-a-jour.json';
 import '../styles/global.css';
 
 interface Props {
@@ -63,6 +64,20 @@ const businessSchema = {
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: '08:30', closes: '13:00' },
   ],
 };
+
+// Page courante, avec sa date de dernière mise à jour (même date que « Mis à jour le » du pied de page).
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonicalURL}#page`,
+  url: canonicalURL,
+  name: pageTitle,
+  description,
+  inLanguage: 'fr-BE',
+  dateModified: miseAJour.date,
+  about: { '@id': `${site}#entreprise` },
+  isPartOf: { '@type': 'WebSite', '@id': `${site}#site`, url: site, name: 'Yummy Street Food' },
+};
 ---
 
 <!doctype html>
@@ -91,6 +106,7 @@ const businessSchema = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <!-- Polices auto-hébergées (public/fonts, déclarées dans global.css) : aucune requête vers Google Fonts. -->
     <link rel="preload" href="/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
