@@ -194,26 +194,10 @@ const apercu = [
     }
   </script>
 
-  <!-- Prochain passage + la remorque à repérer -->
+  <!-- Prochain passage : photo de la remorque en fond (dans le composant) -->
   <section class="py-10 md:py-16" aria-label="Où nous trouver">
-    <div class="container-y grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12">
+    <div class="container-y">
       <ProchainPassage lienAgenda />
-      <div class="flex items-center gap-5 md:flex-col md:items-start">
-        <Picture formats={['avif', 'webp']} fallbackFormat="webp" width={640}
-          src={remorquePhoto}
-          alt="La remorque Yummy Street Food, hayon ouvert et menu du jour à l'ardoise"
-          class="aspect-square w-28 shrink-0 rounded-2xl object-cover object-[40%_62%] sm:w-36 md:aspect-[4/3] md:w-full"
-          widths={[144, 288, 480, 640]}
-          sizes="(min-width: 768px) 45vw, 144px"
-          quality={60}
-        />
-        <div>
-          <h2 class="font-heading text-xl font-semibold md:text-2xl">Repérez notre remorque verte</h2>
-          <p class="mt-2 font-body text-base leading-relaxed text-muted">
-            Sur les marchés et événements, on y revisite les classiques de la street food, en version végétale.
-          </p>
-        </div>
-      </div>
     </div>
   </section>
 

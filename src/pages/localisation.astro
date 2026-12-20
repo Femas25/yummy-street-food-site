@@ -81,7 +81,7 @@ import { faqLocalisation } from '../data/faq';
 
     {
       fermeture.actif && (
-        <div data-fermeture data-fin={fermeture.fin} class="card mx-auto mt-6 max-w-3xl border-l-4 border-accent p-5 lg:mx-0">
+        <div data-fermeture data-fin={fermeture.fin} class="mx-auto mt-6 max-w-3xl rounded-2xl bg-card p-5 lg:mx-0">
           <p class="font-heading text-xl font-semibold text-cream">{fermeture.titre}</p>
           <p class="mt-1 font-body text-base text-muted">{fermeture.message}</p>
         </div>
@@ -93,7 +93,7 @@ import { faqLocalisation } from '../data/faq';
       <section aria-labelledby="liste-titre" class="lg:col-start-2 lg:row-start-1">
         <h2 id="liste-titre" class="font-heading text-2xl font-semibold md:text-3xl">Toutes les dates à venir</h2>
 
-        <p data-agenda-vide hidden={aVenir.length > 0} class="card mt-5 p-5 font-body text-base text-muted">
+        <p data-agenda-vide hidden={aVenir.length > 0} class="mt-5 rounded-2xl bg-card p-5 font-body text-base text-muted">
           Aucun passage annoncé pour le moment.
         </p>
 
@@ -115,7 +115,7 @@ import { faqLocalisation } from '../data/faq';
                               data-date={p.date}
                               data-debut={p.debut}
                               data-fin={p.fin}
-                              class={`card border-l-4 p-4 sm:p-5 ${p.annule ? 'border-red-400' : p.prive ? 'border-muted/40' : 'border-accent'}`}
+                              class={`rounded-2xl bg-card p-4 sm:p-5 ${p.annule ? 'opacity-80' : ''}`}
                             >
                               <article>
                                 <div class="flex flex-wrap items-center gap-2">
@@ -160,7 +160,7 @@ import { faqLocalisation } from '../data/faq';
       <!-- Calendrier (après la liste sur mobile, colonne de gauche sur ordinateur) -->
       <section aria-labelledby="cal-titre" class="lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1">
         <h2 id="cal-titre" class="sr-only">Calendrier</h2>
-        <div class="card p-4 sm:p-6">
+        <div class="rounded-2xl bg-card p-4 sm:p-6">
           <div class="mb-3 flex items-center justify-between">
             <button id="cal-prev" type="button" aria-label="Mois précédent" class="flex h-11 w-11 items-center justify-center rounded-full bg-cream/10 font-heading text-xl text-cream hover:bg-lime hover:text-ink">‹</button>
             <p id="cal-label" aria-live="polite" class="font-heading text-xl font-semibold capitalize text-cream">—</p>
@@ -184,7 +184,7 @@ import { faqLocalisation } from '../data/faq';
           <h2 id="reguliers-titre" class="font-heading text-2xl font-semibold">Nos emplacements réguliers</h2>
           <ul class="mt-4 flex flex-col gap-3">
             {planning.prochains_passages.map((p: { jour: string; lieu: string; horaires: string }) => (
-              <li class="card flex flex-col gap-1 border-l-4 border-accent p-4 sm:flex-row sm:items-center sm:justify-between">
+              <li class="flex flex-col gap-1 rounded-2xl bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p class="font-heading text-lg font-semibold text-cream">{p.jour}</p>
                   <p class="font-body text-base text-mint">{p.lieu}</p>
